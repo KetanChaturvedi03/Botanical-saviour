@@ -1,0 +1,290 @@
+{%- comment -%}
+  Botanical Saviour | Our Story: Section "Your Crown"
+  v3: igual ao banner do hero. A imagem é o fundo da section inteira
+  e define a altura; o texto fica em overlay à esquerda.
+  Imagens separadas para desktop e mobile.
+  Ficheiro: sections/bs-story-crown.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-crown-{{ section.id }} {
+    position: relative;
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-crown-{{ section.id }} .bs-crown__img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .bs-crown-{{ section.id }} .bs-crown__img--placeholder {
+    aspect-ratio: 21 / 9;
+    background: linear-gradient(135deg, #e9dfc9, #f6f0e2);
+  }
+  .bs-crown-{{ section.id }} .bs-crown__img--mobile {
+    display: none;
+  }
+  .bs-crown-{{ section.id }} .bs-crown__inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: {{ section.settings.content_vertical }};
+    z-index: 2;
+  }
+  .bs-crown-{{ section.id }} .bs-crown__container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  .bs-crown-{{ section.id }} .bs-crown__content {
+    max-width: 460px;
+  }
+  .bs-crown-{{ section.id }} .bs-crown__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 14px;
+  }
+  .bs-crown-{{ section.id }} .bs-crown__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(24px, 2.6vw, 38px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+  }
+  .bs-crown-{{ section.id }} .bs-crown__rule {
+    width: 44px;
+    height: 2px;
+    background: {{ section.settings.accent_color }};
+    border: 0;
+    margin: 0 0 20px;
+  }
+  .bs-crown-{{ section.id }} .bs-crown__text p {
+    color: {{ section.settings.text_color }};
+    font-size: clamp(13px, 1.1vw, 15px);
+    line-height: 1.8;
+    margin: 0 0 16px;
+    max-width: 420px;
+  }
+  .bs-crown-{{ section.id }} .bs-crown__text p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    {%- if section.settings.image_mobile != blank -%}
+    .bs-crown-{{ section.id }} .bs-crown__img--desktop {
+      display: none;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__img--mobile {
+      display: block;
+    }
+    {%- endif -%}
+
+    {%- if section.settings.mobile_stack -%}
+    .bs-crown-{{ section.id }} .bs-crown__inner {
+      position: static;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__container {
+      padding: 32px 20px;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__content {
+      max-width: 100%;
+      text-align: center;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__rule {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__text p {
+      max-width: 100%;
+      font-size: 15px;
+    }
+    {%- else -%}
+    .bs-crown-{{ section.id }} .bs-crown__inner {
+      align-items: flex-start;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__container {
+      padding: {{ section.settings.mobile_top_offset }}px 20px 20px;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__content {
+      max-width: 100%;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__label {
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__heading {
+      font-size: clamp(22px, 7vw, 30px);
+      margin-bottom: 10px;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__rule {
+      margin: 0 auto 14px;
+    }
+    .bs-crown-{{ section.id }} .bs-crown__text p {
+      font-size: 13px;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    {%- endif -%}
+  }
+</style>
+
+<div class="bs-crown-{{ section.id }}">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2800 | image_tag:
+      class: 'bs-crown__img bs-crown__img--desktop',
+      loading: 'lazy',
+      widths: '750, 1100, 1500, 1900, 2400, 2800',
+      sizes: '100vw',
+      alt: section.settings.image.alt | default: section.settings.heading | escape
+    }}
+  {%- else -%}
+    <div class="bs-crown__img bs-crown__img--desktop bs-crown__img--placeholder"></div>
+  {%- endif -%}
+
+  {%- if section.settings.image_mobile != blank -%}
+    {{ section.settings.image_mobile | image_url: width: 1500 | image_tag:
+      class: 'bs-crown__img bs-crown__img--mobile',
+      loading: 'lazy',
+      widths: '375, 550, 750, 1100, 1500',
+      sizes: '100vw',
+      alt: section.settings.image_mobile.alt | default: section.settings.heading | escape
+    }}
+  {%- endif -%}
+
+  <div class="bs-crown__inner">
+    <div class="bs-crown__container">
+      <div class="bs-crown__content">
+        {%- if section.settings.label != blank -%}
+          <span class="bs-crown__label">{{ section.settings.label }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="bs-crown__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        <hr class="bs-crown__rule">
+        <div class="bs-crown__text">
+          {%- if section.settings.p1 != blank -%}<p>{{ section.settings.p1 }}</p>{%- endif -%}
+          {%- if section.settings.p2 != blank -%}<p>{{ section.settings.p2 }}</p>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS Story Crown",
+  "tag": "section",
+  "class": "bs-section-story-crown",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "THE MEANING BEHIND \"YOUR CROWN\""
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Hair Is More Than Hair. It's Your Crown."
+    },
+    {
+      "type": "textarea",
+      "id": "p1",
+      "label": "Paragraph 1",
+      "default": "We believe caring for your hair should never feel like another task. It should be a moment of care, confidence and connection with yourself."
+    },
+    {
+      "type": "textarea",
+      "id": "p2",
+      "label": "Paragraph 2",
+      "default": "That's why everything we create is designed around one philosophy: care for the root, nourish the journey and honour your crown."
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image",
+      "info": "Formato largo (ex: 2400x900) com a modelo à direita e a zona esquerda limpa para o texto. A section fica com a altura desta imagem."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Formato mais alto (ex: 750x1000). Se ficar vazia, o mobile usa a imagem de desktop."
+    },
+    {
+      "type": "select",
+      "id": "content_vertical",
+      "label": "Vertical position of text (desktop)",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "flex-start", "label": "Top" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "mobile_top_offset",
+      "label": "Mobile: text distance from top",
+      "min": 10,
+      "max": 160,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_stack",
+      "label": "Stack text below image on mobile",
+      "info": "Ativa se preferires o texto fora da imagem no telemóvel",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Fallback background",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#2A2A24"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (gold)",
+      "default": "#B8892E"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Story Crown"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,324 @@
+{%- comment -%}
+  Botanical Saviour | Homepage: "Scalp Care Is Self Care"
+  3 colunas: imagem (cantos 12px) | label + heading + texto + botão | lista de benefícios
+  com Google icons em círculos dourados (blocks). Imagens desktop/mobile.
+  Botão 12px. Mobile: imagem em cima, texto centrado, benefícios em bloco centrado.
+  Ficheiro: sections/bs-home-scalp.liquid
+{%- endcomment -%}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..400,0..1,0&display=swap">
+
+<style>
+  .bs-sc-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-sc-{{ section.id }} .bs-sc__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.2fr 0.8fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__media {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: {{ section.settings.image_ratio }};
+    background: rgba(30, 58, 47, 0.06);
+  }
+  .bs-sc-{{ section.id }} .bs-sc__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__media img.bs-sc__img--mobile {
+    display: none;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 14px;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }} !important;
+    font-size: clamp(28px, 2.8vw, 40px);
+    line-height: 1.15;
+    margin: 0 0 18px;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__text,
+  .bs-sc-{{ section.id }} .bs-sc__text p {
+    color: {{ section.settings.text_color }} !important;
+    font-size: 15px;
+    line-height: 1.75;
+    margin: 0 0 12px;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__text p:last-child {
+    margin-bottom: 0;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__btn {
+    display: inline-block;
+    margin-top: 26px;
+    background: {{ section.settings.button_bg }};
+    color: {{ section.settings.button_text }} !important;
+    border-radius: 12px;
+    padding: 14px 26px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__btn:hover {
+    opacity: 0.88;
+  }
+
+  /* ---------- BENEFITS ---------- */
+  .bs-sc-{{ section.id }} .bs-sc__list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border: 1px solid {{ section.settings.accent_color }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__icon .material-symbols-outlined {
+    color: {{ section.settings.accent_color }};
+    font-size: 24px;
+    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .bs-sc-{{ section.id }} .bs-sc__item-text {
+    color: {{ section.settings.text_color }} !important;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 170px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .bs-sc-{{ section.id }} .bs-sc__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+    .bs-sc-{{ section.id }} .bs-sc__benefits {
+      grid-column: 1 / -1;
+    }
+    .bs-sc-{{ section.id }} .bs-sc__list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px 32px;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .bs-sc-{{ section.id }} .bs-sc__inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 20px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+      text-align: center;
+    }
+    {%- if section.settings.image_mobile != blank -%}
+    .bs-sc-{{ section.id }} .bs-sc__media img.bs-sc__img--desktop { display: none; }
+    .bs-sc-{{ section.id }} .bs-sc__media img.bs-sc__img--mobile { display: block; }
+    {%- endif -%}
+    .bs-sc-{{ section.id }} .bs-sc__media {
+      aspect-ratio: {{ section.settings.image_ratio_mobile }};
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .bs-sc-{{ section.id }} .bs-sc__heading {
+      font-size: clamp(26px, 8vw, 32px);
+    }
+    .bs-sc-{{ section.id }} .bs-sc__text,
+    .bs-sc-{{ section.id }} .bs-sc__text p {
+      font-size: 14px;
+    }
+    .bs-sc-{{ section.id }} .bs-sc__list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    .bs-sc-{{ section.id }} .bs-sc__item {
+      text-align: left;
+    }
+    .bs-sc-{{ section.id }} .bs-sc__icon {
+      width: 46px;
+      height: 46px;
+    }
+  }
+</style>
+
+<div class="bs-sc-{{ section.id }}">
+  <div class="bs-sc__inner">
+
+    <div class="bs-sc__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1000 | image_tag: class: 'bs-sc__img--desktop', loading: 'lazy', widths: '400, 600, 800, 1000', sizes: '(max-width: 749px) 100vw, 380px', alt: section.settings.image.alt | default: section.settings.heading | escape }}
+      {%- endif -%}
+      {%- if section.settings.image_mobile != blank -%}
+        {{ section.settings.image_mobile | image_url: width: 1000 | image_tag: class: 'bs-sc__img--mobile', loading: 'lazy', widths: '375, 550, 750, 1000', sizes: '100vw', alt: section.settings.image_mobile.alt | default: section.settings.heading | escape }}
+      {%- endif -%}
+    </div>
+
+    <div class="bs-sc__content">
+      {%- if section.settings.label != blank -%}
+        <span class="bs-sc__label">{{ section.settings.label }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bs-sc__heading">{{ section.settings.heading | newline_to_br }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="bs-sc__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.btn_text != blank -%}
+        <a class="bs-sc__btn" href="{{ section.settings.btn_link | default: '#' }}">{{ section.settings.btn_text }} &nbsp;&rarr;</a>
+      {%- endif -%}
+    </div>
+
+    <div class="bs-sc__benefits">
+      {%- if section.blocks.size > 0 -%}
+        <div class="bs-sc__list">
+          {%- for block in section.blocks -%}
+            <div class="bs-sc__item" {{ block.shopify_attributes }}>
+              <div class="bs-sc__icon">
+                {%- if block.settings.icon_image != blank -%}
+                  {{ block.settings.icon_image | image_url: width: 48 | image_tag: loading: 'lazy', alt: '' }}
+                {%- else -%}
+                  {%- assign g_icon = block.settings.icon_custom | default: block.settings.icon -%}
+                  <span class="material-symbols-outlined" aria-hidden="true">{{ g_icon | strip }}</span>
+                {%- endif -%}
+              </div>
+              <p class="bs-sc__item-text">{{ block.settings.text | newline_to_br }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS Home Scalp Care",
+  "tag": "section",
+  "class": "bs-section-home-scalp",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "SCALP CARE IS SELF CARE" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "info": "Cada linha do campo é uma linha no ecrã", "default": "Healthy-Looking Hair\nStarts at the Scalp." },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Your scalp is the foundation of healthy hair.<br>Our plant-powered formulas work in harmony with your scalp to hydrate, restore and create the ideal conditions for strong, resilient hair to thrive, and a ritual to care for both, inside and out.</p>"
+    },
+    { "type": "text", "id": "btn_text", "label": "Button text", "default": "DISCOVER THE RITUAL" },
+    { "type": "url", "id": "btn_link", "label": "Button link", "info": "Page The Ritual (ou âncora #mission se a cliente preferir o botão Our Mission)" },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Desktop image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Se ficar vazia, usa a de desktop" },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio (desktop)",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait 4:5" },
+        { "value": "3 / 4", "label": "Portrait 3:4" }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_mobile",
+      "label": "Image ratio (mobile)",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait 4:5" },
+        { "value": "4 / 3", "label": "Landscape 4:3" }
+      ],
+      "default": "1 / 1"
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F3ECDD" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1E3A2F" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2A2A24" },
+    { "type": "color", "id": "accent_color", "label": "Accent (gold)", "default": "#B8892E" },
+    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#1E3A2F" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#EFE9DA" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding top", "default": 70 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding bottom", "default": 70 }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "eco", "label": "Folha (eco)" },
+            { "value": "spa", "label": "Flor spa (spa)" },
+            { "value": "potted_plant", "label": "Planta (potted_plant)" },
+            { "value": "water_drop", "label": "Gota (water_drop)" },
+            { "value": "humidity_mid", "label": "Gota com ondas (humidity_mid)" },
+            { "value": "grass", "label": "Erva (grass)" },
+            { "value": "favorite", "label": "Coração (favorite)" },
+            { "value": "verified", "label": "Selo verificado (verified)" },
+            { "value": "schedule", "label": "Relógio (schedule)" },
+            { "value": "autorenew", "label": "Setas circulares (autorenew)" },
+            { "value": "self_improvement", "label": "Meditação (self_improvement)" },
+            { "value": "star", "label": "Estrela (star)" }
+          ],
+          "default": "eco"
+        },
+        { "type": "text", "id": "icon_custom", "label": "Custom Google icon name (optional)", "info": "Ganha prioridade sobre o dropdown" },
+        { "type": "image_picker", "id": "icon_image", "label": "Icon image (optional)", "info": "Ganha prioridade sobre os Google icons" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Stronger, fuller-\nlooking hair" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Home Scalp Care",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "eco", "text": "Stronger, fuller-\nlooking hair" } },
+        { "type": "benefit", "settings": { "icon": "water_drop", "text": "Balanced &\nhydrated scalp" } },
+        { "type": "benefit", "settings": { "icon": "grass", "text": "Nourished follicles\nfor healthy growth" } },
+        { "type": "benefit", "settings": { "icon": "favorite", "text": "Long-term results\nwith consistent care" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

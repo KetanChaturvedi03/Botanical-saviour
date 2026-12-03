@@ -1,0 +1,594 @@
+{%- comment -%}
+  Botanical Saviour | FAQ: "What's Inside Matters" + colunas Orders & Shipping / Returns & Refunds
+  Blocks "Question" com um seletor de grupo: Inside / Shipping / Returns.
+  Botões com border radius 12px. Mobile: empilhado e centrado.
+  Ficheiro: sections/bs-faq-more.liquid
+{%- endcomment -%}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..400,0..1,0&display=swap">
+
+<style>
+  .bs-fm-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-fm-{{ section.id }} .bs-fm__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+  }
+
+  /* ---------- 1. INSIDE ---------- */
+  .bs-fm-{{ section.id }} .bs-fm__inside {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 56px;
+    align-items: start;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(30, 58, 47, 0.18);
+    margin-bottom: 48px;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__rule {
+    width: 44px;
+    height: 2px;
+    background: {{ section.settings.accent_color }};
+    border: 0;
+    margin: 0 0 18px;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__text {
+    color: {{ section.settings.text_color }};
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+    max-width: 260px;
+  }
+  .bs-fm-{{ section.id }} .bs-btn {
+    display: inline-block;
+    background: {{ section.settings.button_bg }};
+    color: {{ section.settings.button_text }};
+    border-radius: 12px;
+    padding: 14px 24px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .bs-fm-{{ section.id }} .bs-btn:hover {
+    opacity: 0.88;
+  }
+
+  /* ---------- ACCORDION ---------- */
+  .bs-fm-{{ section.id }} .bs-fm__item {
+    border-bottom: 1px solid rgba(30, 58, 47, 0.18);
+  }
+  .bs-fm-{{ section.id }} .bs-fm__item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 4px;
+    font-family: var(--font-heading-family, serif);
+    font-size: 17px;
+    line-height: 1.4;
+    color: {{ section.settings.heading_color }};
+  }
+  .bs-fm-{{ section.id }} .bs-fm__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__cols .bs-fm__item summary {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 14px 4px;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__plus {
+    position: relative;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__plus::before,
+  .bs-fm-{{ section.id }} .bs-fm__plus::after {
+    content: "";
+    position: absolute;
+    background: {{ section.settings.accent_color }};
+    transition: transform 0.25s ease;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__plus::before {
+    left: 0; top: 6px; width: 14px; height: 2px;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__plus::after {
+    left: 6px; top: 0; width: 2px; height: 14px;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__item[open] .bs-fm__plus::after {
+    transform: rotate(90deg);
+  }
+  .bs-fm-{{ section.id }} .bs-fm__answer {
+    padding: 0 4px 18px;
+    color: {{ section.settings.text_color }};
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__answer p {
+    margin: 0 0 10px;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---------- 2. COLUMNS ---------- */
+  .bs-fm-{{ section.id }} .bs-fm__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__col {
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__col:first-child {
+    padding-left: 0;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__col:last-child {
+    padding-right: 0;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__col + .bs-fm__col {
+    border-left: 1px solid rgba(30, 58, 47, 0.18);
+  }
+  .bs-fm-{{ section.id }} .bs-fm__col-head {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__col-head .material-symbols-outlined {
+    font-size: 32px;
+    color: {{ section.settings.accent_color }};
+    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 40;
+    display: block;
+    margin: 0 auto 10px;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__col-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }};
+    margin: 0;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__col-list {
+    flex: 1 1 auto;
+  }
+  .bs-fm-{{ section.id }} .bs-fm__col-btn {
+    text-align: center;
+    margin-top: 28px;
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media screen and (max-width: 899px) {
+    .bs-fm-{{ section.id }} .bs-fm__inner {
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 20px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+    }
+    .bs-fm-{{ section.id }} .bs-fm__inside {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      text-align: center;
+      padding-bottom: 40px;
+      margin-bottom: 40px;
+    }
+    .bs-fm-{{ section.id }} .bs-fm__rule {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .bs-fm-{{ section.id }} .bs-fm__text {
+      max-width: 100%;
+    }
+    .bs-fm-{{ section.id }} .bs-fm__cols {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .bs-fm-{{ section.id }} .bs-fm__col {
+      padding: 0;
+    }
+    .bs-fm-{{ section.id }} .bs-fm__col + .bs-fm__col {
+      border-left: 0;
+      border-top: 1px solid rgba(30, 58, 47, 0.18);
+      padding-top: 40px;
+    }
+    .bs-fm-{{ section.id }} .bs-fm__item summary {
+      text-align: left;
+      font-size: 15px;
+    }
+    .bs-fm-{{ section.id }} .bs-fm__answer {
+      text-align: left;
+    }
+  }
+</style>
+
+<div class="bs-fm-{{ section.id }}">
+  <div class="bs-fm__inner">
+
+    {%- comment -%} 1. WHAT'S INSIDE {%- endcomment -%}
+    <div class="bs-fm__inside">
+      <div>
+        {%- if section.settings.inside_heading != blank -%}
+          <h2 class="bs-fm__heading">{{ section.settings.inside_heading | newline_to_br }}</h2>
+        {%- endif -%}
+        <hr class="bs-fm__rule">
+        {%- if section.settings.inside_text != blank -%}
+          <p class="bs-fm__text">{{ section.settings.inside_text }}</p>
+        {%- endif -%}
+        {%- if section.settings.inside_btn_text != blank -%}
+          <a class="bs-btn" href="{{ section.settings.inside_btn_link | default: '#' }}">{{ section.settings.inside_btn_text }} &rarr;</a>
+        {%- endif -%}
+      </div>
+      <div>
+        {%- for block in section.blocks -%}
+          {%- if block.settings.group == 'inside' -%}
+            <details class="bs-fm__item" {{ block.shopify_attributes }}>
+              <summary><span>{{ block.settings.question }}</span><span class="bs-fm__plus" aria-hidden="true"></span></summary>
+              <div class="bs-fm__answer">{{ block.settings.answer }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- comment -%} 2. COLUMNS {%- endcomment -%}
+    <div class="bs-fm__cols">
+      <div class="bs-fm__col">
+        <div class="bs-fm__col-head">
+          <span class="material-symbols-outlined" aria-hidden="true">{{ section.settings.col1_icon }}</span>
+          <h3 class="bs-fm__col-title">{{ section.settings.col1_title }}</h3>
+        </div>
+        <div class="bs-fm__col-list">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.group == 'shipping' -%}
+              <details class="bs-fm__item" {{ block.shopify_attributes }}>
+                <summary><span>{{ block.settings.question }}</span><span class="bs-fm__plus" aria-hidden="true"></span></summary>
+                <div class="bs-fm__answer">{{ block.settings.answer }}</div>
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if section.settings.col1_btn_text != blank -%}
+          <div class="bs-fm__col-btn">
+            <a class="bs-btn" href="{{ section.settings.col1_btn_link | default: '/policies/shipping-policy' }}">{{ section.settings.col1_btn_text }} &rarr;</a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="bs-fm__col">
+        <div class="bs-fm__col-head">
+          <span class="material-symbols-outlined" aria-hidden="true">{{ section.settings.col2_icon }}</span>
+          <h3 class="bs-fm__col-title">{{ section.settings.col2_title }}</h3>
+        </div>
+        <div class="bs-fm__col-list">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.group == 'returns' -%}
+              <details class="bs-fm__item" {{ block.shopify_attributes }}>
+                <summary><span>{{ block.settings.question }}</span><span class="bs-fm__plus" aria-hidden="true"></span></summary>
+                <div class="bs-fm__answer">{{ block.settings.answer }}</div>
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if section.settings.col2_btn_text != blank -%}
+          <div class="bs-fm__col-btn">
+            <a class="bs-btn" href="{{ section.settings.col2_btn_link | default: '/policies/refund-policy' }}">{{ section.settings.col2_btn_text }} &rarr;</a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS FAQ More",
+  "tag": "section",
+  "class": "bs-section-faq-more",
+  "settings": [
+    {
+      "type": "header",
+      "content": "1. What's Inside Matters"
+    },
+    {
+      "type": "textarea",
+      "id": "inside_heading",
+      "label": "Heading",
+      "info": "Cada linha do campo é uma linha no ecrã",
+      "default": "What's Inside\nMatters."
+    },
+    {
+      "type": "textarea",
+      "id": "inside_text",
+      "label": "Text",
+      "default": "We believe in transparent formulas powered by nature."
+    },
+    {
+      "type": "text",
+      "id": "inside_btn_text",
+      "label": "Button text",
+      "default": "DISCOVER OUR INGREDIENTS"
+    },
+    {
+      "type": "url",
+      "id": "inside_btn_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "2. Left column"
+    },
+    {
+      "type": "text",
+      "id": "col1_icon",
+      "label": "Google icon name",
+      "info": "fonts.google.com/icons",
+      "default": "local_shipping"
+    },
+    {
+      "type": "text",
+      "id": "col1_title",
+      "label": "Title",
+      "default": "ORDERS & SHIPPING"
+    },
+    {
+      "type": "text",
+      "id": "col1_btn_text",
+      "label": "Button text",
+      "default": "VIEW SHIPPING POLICY"
+    },
+    {
+      "type": "url",
+      "id": "col1_btn_link",
+      "label": "Button link",
+      "info": "Vazio = /policies/shipping-policy"
+    },
+    {
+      "type": "header",
+      "content": "3. Right column"
+    },
+    {
+      "type": "text",
+      "id": "col2_icon",
+      "label": "Google icon name",
+      "default": "autorenew"
+    },
+    {
+      "type": "text",
+      "id": "col2_title",
+      "label": "Title",
+      "default": "RETURNS & REFUNDS"
+    },
+    {
+      "type": "text",
+      "id": "col2_btn_text",
+      "label": "Button text",
+      "default": "VIEW REFUND POLICY"
+    },
+    {
+      "type": "url",
+      "id": "col2_btn_link",
+      "label": "Button link",
+      "info": "Vazio = /policies/refund-policy"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#2A2A24"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (gold)",
+      "default": "#B8892E"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "#EFE9DA"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Group",
+          "options": [
+            { "value": "inside", "label": "What's Inside (top)" },
+            { "value": "shipping", "label": "Left column (Orders & Shipping)" },
+            { "value": "returns", "label": "Right column (Returns & Refunds)" }
+          ],
+          "default": "inside"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What botanical ingredients do you use?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Answer here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS FAQ More",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "group": "inside",
+            "question": "What botanical ingredients do you use?",
+            "answer": "<p>Our formulas are built on botanical oils, plant extracts and essential oils inspired by traditional hair and scalp care rituals: Amla, Bhringraj, Batana, Black Seed, Fenugreek and Brahmi, complemented by Castor, Pumpkin Seed, Argan, Coconut and Sweet Almond oils, with Rosemary, Peppermint, Ginger, Clove, Tea Tree, Rose Geranium, Lavender, Aloe Vera and Vitamin E.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "inside",
+            "question": "Do your products contain harsh chemicals?",
+            "answer": "<p>No. The Hair Growth Serum is a pure blend of botanical oils and extracts, and the Scalp Hydrator Mist is built on aloe vera and glycerin with a botanical blend. Neither contains added sulphates, parabens or silicones. You can review the complete ingredient list on each product page.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "inside",
+            "question": "Are your products fragrance-free?",
+            "answer": "<p>Our products contain no added synthetic fragrance. Their natural aroma comes from the essential oils in the formulas, such as Rosemary, Peppermint, Lavender and Ginger. If you have known sensitivities to essential oils, please review the full ingredient list and perform a patch test before use.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "inside",
+            "question": "Where can I find the full ingredient list?",
+            "answer": "<p>The complete INCI ingredient list for each formula is published on its product page, under Ingredients. We recommend reviewing it before use, particularly if you have allergies or sensitivities.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "inside",
+            "question": "How should I store my products?",
+            "answer": "<p>Store your products in a cool, dry place away from direct sunlight and heat, with the lids closed tightly after each use. Because our formulas use naturally derived ingredients, minor variations in colour, aroma or texture between batches are normal and do not indicate a fault.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "shipping",
+            "question": "Where do you ship?",
+            "answer": "<p>At this time, Botanical Saviour ships within Australia only. We hope to expand internationally in the future.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "shipping",
+            "question": "How long does shipping take?",
+            "answer": "<p>Orders are processed within 1 to 3 business days. After dispatch, Standard Shipping takes around 3 to 5 business days and Express Shipping 1 to 2 business days. Standard shipping is complimentary on orders over $100.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "shipping",
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order is dispatched, you will receive a shipping confirmation email with tracking information. Please allow some time for the tracking to become active.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "shipping",
+            "question": "Can I change my order after placing it?",
+            "answer": "<p>Please contact us as soon as possible at botanicalsaviour@gmail.com with your order number. We will do our best to help, but once an order has been processed, packed or dispatched we may be unable to change or cancel it.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "returns",
+            "question": "What is your return policy?",
+            "answer": "<p>Due to the personal nature of our products, change of mind returns are accepted within 7 days of receiving your order, only for products that are unused, unopened, sealed and in their original packaging. Please contact us before returning anything.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "returns",
+            "question": "What if my order arrives damaged?",
+            "answer": "<p>Contact us as soon as possible after delivery with your order number, a description of the issue and clear photographs of the product and packaging. We will work with you on a replacement, refund or other appropriate remedy.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "returns",
+            "question": "How do I request a refund or return?",
+            "answer": "<p>Email botanicalsaviour@gmail.com with your full name and order number and we will guide you through the next steps. Returns sent without contacting us first may not be accepted.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "group": "returns",
+            "question": "When will I receive my refund?",
+            "answer": "<p>Once an eligible return has been received and inspected, we will notify you of the outcome. Approved refunds go back to your original payment method; please allow time for your bank or payment provider to process it.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

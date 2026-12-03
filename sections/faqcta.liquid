@@ -1,0 +1,314 @@
+{%- comment -%}
+  Botanical Saviour | FAQ: "Still Have a Question?" (banner verde)
+  A imagem (ramo sobre verde) é o fundo e define a altura. Texto em overlay,
+  posicionável à esquerda/centro/direita. Imagens desktop/mobile separadas.
+  Botão dourado com border radius 12px. Mobile: centrado ao topo.
+  Ficheiro: sections/bs-faq-cta.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-fcta-{{ section.id }} {
+    position: relative;
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__img--placeholder {
+    aspect-ratio: 21 / 5;
+    background: {{ section.settings.bg_color }};
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__img--mobile {
+    display: none;
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: {{ section.settings.content_vertical }};
+    z-index: 2;
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: flex;
+    justify-content: {{ section.settings.content_horizontal }};
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__content {
+    max-width: 460px;
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 12px;
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(26px, 3vw, 40px);
+    line-height: 1.15;
+    margin: 0 0 14px;
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__text {
+    color: {{ section.settings.text_color }};
+    font-size: clamp(13px, 1.1vw, 15px);
+    line-height: 1.7;
+    margin: 0 0 26px;
+    max-width: 400px;
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__btn {
+    display: inline-block;
+    background: {{ section.settings.button_bg }};
+    color: {{ section.settings.button_text }};
+    border-radius: 12px;
+    padding: 15px 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .bs-fcta-{{ section.id }} .bs-fc__btn:hover {
+    opacity: 0.88;
+  }
+
+  @media screen and (max-width: 749px) {
+    {%- if section.settings.image_mobile != blank -%}
+    .bs-fcta-{{ section.id }} .bs-fc__img--desktop { display: none; }
+    .bs-fcta-{{ section.id }} .bs-fc__img--mobile { display: block; }
+    {%- endif -%}
+    .bs-fcta-{{ section.id }} .bs-fc__img--placeholder {
+      aspect-ratio: 4 / 3;
+    }
+
+    {%- if section.settings.mobile_stack -%}
+    .bs-fcta-{{ section.id }} .bs-fc__inner {
+      position: static;
+    }
+    .bs-fcta-{{ section.id }} .bs-fc__container {
+      padding: 36px 20px;
+      justify-content: center;
+    }
+    {%- else -%}
+    .bs-fcta-{{ section.id }} .bs-fc__inner {
+      align-items: flex-start;
+    }
+    .bs-fcta-{{ section.id }} .bs-fc__container {
+      padding: {{ section.settings.mobile_top_offset }}px 20px 20px;
+      justify-content: center;
+    }
+    {%- endif -%}
+    .bs-fcta-{{ section.id }} .bs-fc__content {
+      max-width: 100%;
+      text-align: center;
+    }
+    .bs-fcta-{{ section.id }} .bs-fc__label {
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+    .bs-fcta-{{ section.id }} .bs-fc__heading {
+      font-size: clamp(24px, 7.5vw, 32px);
+      margin-bottom: 10px;
+    }
+    .bs-fcta-{{ section.id }} .bs-fc__text {
+      font-size: 14px;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 20px;
+    }
+  }
+</style>
+
+<div class="bs-fcta-{{ section.id }}">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2800 | image_tag:
+      class: 'bs-fc__img bs-fc__img--desktop',
+      loading: 'lazy',
+      widths: '750, 1100, 1500, 1900, 2400, 2800',
+      sizes: '100vw',
+      alt: section.settings.image.alt | default: section.settings.heading | escape
+    }}
+  {%- else -%}
+    <div class="bs-fc__img bs-fc__img--desktop bs-fc__img--placeholder"></div>
+  {%- endif -%}
+
+  {%- if section.settings.image_mobile != blank -%}
+    {{ section.settings.image_mobile | image_url: width: 1500 | image_tag:
+      class: 'bs-fc__img bs-fc__img--mobile',
+      loading: 'lazy',
+      widths: '375, 550, 750, 1100, 1500',
+      sizes: '100vw',
+      alt: section.settings.image_mobile.alt | default: section.settings.heading | escape
+    }}
+  {%- endif -%}
+
+  <div class="bs-fc__inner">
+    <div class="bs-fc__container">
+      <div class="bs-fc__content">
+        {%- if section.settings.label != blank -%}
+          <span class="bs-fc__label">{{ section.settings.label }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="bs-fc__heading">{{ section.settings.heading | newline_to_br }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="bs-fc__text">{{ section.settings.text | newline_to_br }}</p>
+        {%- endif -%}
+        {%- if section.settings.btn_text != blank -%}
+          <a class="bs-fc__btn" href="{{ section.settings.btn_link | default: '/pages/contact' }}">{{ section.settings.btn_text }} &rarr;</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS FAQ CTA",
+  "tag": "section",
+  "class": "bs-section-faq-cta",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "WE'RE HERE TO HELP"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Still Have a Question?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "info": "Cada linha do campo é uma linha no ecrã",
+      "default": "Can't find what you're looking for? We're here to help\nyou get the most from your Botanical Saviour ritual."
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button text",
+      "default": "CONTACT US"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button link",
+      "info": "Vazio = /pages/contact"
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image",
+      "info": "Ramo sobre fundo verde, formato largo (ex: 2400x560). A section fica com a altura desta imagem."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Formato mais alto (ex: 750x800). Se ficar vazia, usa a de desktop."
+    },
+    {
+      "type": "select",
+      "id": "content_horizontal",
+      "label": "Text position (desktop)",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_vertical",
+      "label": "Vertical position (desktop)",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "flex-start", "label": "Top" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "mobile_top_offset",
+      "label": "Mobile: text distance from top",
+      "min": 10,
+      "max": 160,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_stack",
+      "label": "Stack text below image on mobile",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Fallback background",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#E4DCC8"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Label accent (gold)",
+      "default": "#D3A94C"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#C9973F"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "#1E3A2F"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS FAQ CTA"
+    }
+  ]
+}
+{% endschema %}

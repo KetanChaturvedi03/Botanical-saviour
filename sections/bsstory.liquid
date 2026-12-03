@@ -1,0 +1,256 @@
+
+<style>
+  .bs-story-hero-{{ section.id }} {
+    position: relative;
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-story-hero-{{ section.id }} .bs-hero__img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .bs-story-hero-{{ section.id }} .bs-hero__img--placeholder {
+    aspect-ratio: 21 / 9;
+    background: linear-gradient(135deg, #e9dfc9, #f6f0e2);
+  }
+  .bs-story-hero-{{ section.id }} .bs-hero__img--mobile {
+    display: none;
+  }
+  .bs-story-hero-{{ section.id }} .bs-hero__inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: {{ section.settings.content_vertical }};
+    z-index: 2;
+  }
+  .bs-story-hero-{{ section.id }} .bs-hero__container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  .bs-story-hero-{{ section.id }} .bs-hero__content {
+    max-width: 480px;
+  }
+  .bs-story-hero-{{ section.id }} .bs-hero__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 16px;
+  }
+  .bs-story-hero-{{ section.id }} .bs-hero__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(28px, 4vw, 56px);
+    line-height: 1.15;
+    margin: 0 0 18px;
+  }
+  .bs-story-hero-{{ section.id }} .bs-hero__text {
+    color: {{ section.settings.text_color }};
+    font-size: clamp(14px, 1.2vw, 16px);
+    line-height: 1.7;
+    max-width: 400px;
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    {%- if section.settings.image_mobile != blank -%}
+    .bs-story-hero-{{ section.id }} .bs-hero__img--desktop {
+      display: none;
+    }
+    .bs-story-hero-{{ section.id }} .bs-hero__img--mobile {
+      display: block;
+    }
+    {%- endif -%}
+
+    {%- if section.settings.mobile_stack -%}
+    .bs-story-hero-{{ section.id }} .bs-hero__inner {
+      position: static;
+    }
+    .bs-story-hero-{{ section.id }} .bs-hero__container {
+      padding: 32px 20px;
+    }
+    .bs-story-hero-{{ section.id }} .bs-hero__heading {
+      font-size: 30px;
+    }
+    .bs-story-hero-{{ section.id }} .bs-hero__text {
+      font-size: 15px;
+      max-width: 100%;
+    }
+    {%- else -%}
+    .bs-story-hero-{{ section.id }} .bs-hero__inner {
+      align-items: flex-start;
+    }
+    .bs-story-hero-{{ section.id }} .bs-hero__container {
+      padding: {{ section.settings.mobile_top_offset }}px 20px 20px;
+    }
+    .bs-story-hero-{{ section.id }} .bs-hero__content {
+      max-width: 100%;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .bs-story-hero-{{ section.id }} .bs-hero__label {
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+    .bs-story-hero-{{ section.id }} .bs-hero__heading {
+      font-size: clamp(26px, 8vw, 34px);
+      margin-bottom: 12px;
+    }
+    .bs-story-hero-{{ section.id }} .bs-hero__text {
+      font-size: 14px;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    {%- endif -%}
+  }
+</style>
+
+<div class="bs-story-hero-{{ section.id }}">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2800 | image_tag:
+      class: 'bs-hero__img bs-hero__img--desktop',
+      loading: 'eager',
+      widths: '750, 1100, 1500, 1900, 2400, 2800',
+      sizes: '100vw',
+      alt: section.settings.image.alt | default: section.settings.heading | escape
+    }}
+  {%- else -%}
+    <div class="bs-hero__img bs-hero__img--desktop bs-hero__img--placeholder"></div>
+  {%- endif -%}
+
+  {%- if section.settings.image_mobile != blank -%}
+    {{ section.settings.image_mobile | image_url: width: 1500 | image_tag:
+      class: 'bs-hero__img bs-hero__img--mobile',
+      loading: 'eager',
+      widths: '375, 550, 750, 1100, 1500',
+      sizes: '100vw',
+      alt: section.settings.image_mobile.alt | default: section.settings.heading | escape
+    }}
+  {%- endif -%}
+
+  <div class="bs-hero__inner">
+    <div class="bs-hero__container">
+      <div class="bs-hero__content">
+        {%- if section.settings.label != blank -%}
+          <span class="bs-hero__label">{{ section.settings.label }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h1 class="bs-hero__heading">{{ section.settings.heading }}</h1>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="bs-hero__text">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS Story Hero",
+  "tag": "section",
+  "class": "bs-section-story-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "OUR STORY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Rooted in Care. Created With Purpose."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Botanical scalp care created to turn everyday hair care into an intentional ritual."
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image",
+      "info": "Formato largo (ex: 2400x900). A section fica com a altura desta imagem."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Formato mais alto (ex: 750x900). Se ficar vazia, o mobile usa a imagem de desktop."
+    },
+    {
+      "type": "select",
+      "id": "content_vertical",
+      "label": "Vertical position of text",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "flex-start", "label": "Top" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "mobile_top_offset",
+      "label": "Mobile: text distance from top",
+      "min": 10,
+      "max": 160,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_stack",
+      "label": "Stack text below image on mobile",
+      "info": "Ativa se preferires o texto por baixo da imagem no telemóvel em vez de sobreposto",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#2A2A24"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Label accent",
+      "default": "#B8892E"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Story Hero"
+    }
+  ]
+}
+{% endschema %}

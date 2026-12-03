@@ -1,0 +1,347 @@
+{%- comment -%}
+  Botanical Saviour | The Ritual: "How the Ritual Comes Together" + "Consistency Becomes Ritual"
+  Bloco 1: label, 3 cards com setas (blocks), heading e texto centrados.
+  Bloco 2: split com foto à esquerda e texto à direita (label, heading, texto, tagline em caps com ✦).
+  Imagens desktop/mobile no split. Mobile: tudo empilhado e centrado.
+  Ficheiro: sections/bs-ritual-together.liquid
+{%- endcomment -%}
+
+<style>
+  /* ---------- 1. SUMMARY ---------- */
+  .bs-rtg-{{ section.id }} .bs-tg__summary {
+    background-color: {{ section.settings.summary_bg }};
+    text-align: center;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 24px;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__card {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: {{ section.settings.card_bg }};
+    border: 1px solid rgba(30, 58, 47, 0.12);
+    border-radius: 12px;
+    padding: 12px 16px 12px 12px;
+    text-align: left;
+    min-width: 0;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__card-img {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(30, 58, 47, 0.05);
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__card-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 4px;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__card-sub {
+    font-size: 12px;
+    color: {{ section.settings.text_color }};
+    margin: 0;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__arrow {
+    flex: 0 0 auto;
+    font-size: 22px;
+    line-height: 1;
+    color: {{ section.settings.heading_color }};
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(26px, 2.8vw, 36px);
+    line-height: 1.2;
+    margin: 0 0 10px;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__text {
+    color: {{ section.settings.text_color }};
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 auto;
+    max-width: 560px;
+  }
+
+  /* ---------- 2. CONSISTENCY SPLIT ---------- */
+  .bs-rtg-{{ section.id }} .bs-tg__split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: {{ section.settings.split_bg }};
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__media--placeholder {
+    min-height: 380px;
+    background: linear-gradient(135deg, #d9c9a8, #efe5cf);
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__img--mobile {
+    display: none;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__content {
+    padding: 64px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__content .bs-tg__label {
+    margin-bottom: 14px;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__split-heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(26px, 2.8vw, 38px);
+    line-height: 1.2;
+    margin: 0 0 16px;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__split-text {
+    color: {{ section.settings.text_color }};
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 22px;
+    max-width: 420px;
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }};
+  }
+  .bs-rtg-{{ section.id }} .bs-tg__tag + .bs-tg__tag::before {
+    content: "\2726";
+    color: {{ section.settings.accent_color }};
+    font-size: 11px;
+    margin-right: 10px;
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media screen and (max-width: 749px) {
+    .bs-rtg-{{ section.id }} .bs-tg__inner {
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 20px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+    }
+    .bs-rtg-{{ section.id }} .bs-tg__row {
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .bs-rtg-{{ section.id }} .bs-tg__card {
+      width: 100%;
+      max-width: 340px;
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+      padding: 18px;
+    }
+    .bs-rtg-{{ section.id }} .bs-tg__arrow {
+      transform: rotate(90deg);
+      font-size: 20px;
+    }
+    .bs-rtg-{{ section.id }} .bs-tg__split {
+      grid-template-columns: 1fr;
+    }
+    {%- if section.settings.split_image_mobile != blank -%}
+    .bs-rtg-{{ section.id }} .bs-tg__img--desktop { display: none; }
+    .bs-rtg-{{ section.id }} .bs-tg__img--mobile { display: block; }
+    {%- endif -%}
+    .bs-rtg-{{ section.id }} .bs-tg__media img {
+      height: auto;
+    }
+    .bs-rtg-{{ section.id }} .bs-tg__media--placeholder {
+      min-height: 260px;
+    }
+    .bs-rtg-{{ section.id }} .bs-tg__content {
+      padding: 40px 24px 48px;
+      text-align: center;
+      align-items: center;
+    }
+    .bs-rtg-{{ section.id }} .bs-tg__split-text {
+      max-width: 100%;
+    }
+    .bs-rtg-{{ section.id }} .bs-tg__tags {
+      justify-content: center;
+    }
+  }
+</style>
+
+<div class="bs-rtg-{{ section.id }}">
+
+  {%- comment -%} 1. SUMMARY {%- endcomment -%}
+  <div class="bs-tg__summary">
+    <div class="bs-tg__inner">
+      {%- if section.settings.summary_label != blank -%}
+        <span class="bs-tg__label">{{ section.settings.summary_label }}</span>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <div class="bs-tg__row">
+          {%- for block in section.blocks -%}
+            {%- unless forloop.first -%}
+              <span class="bs-tg__arrow" aria-hidden="true">&rarr;</span>
+            {%- endunless -%}
+            <div class="bs-tg__card" {{ block.shopify_attributes }}>
+              <div class="bs-tg__card-img">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 200, 300', sizes: '88px', alt: block.settings.subtitle | escape }}
+                {%- endif -%}
+              </div>
+              <div>
+                {%- if block.settings.title != blank -%}<p class="bs-tg__card-title">{{ block.settings.title }}</p>{%- endif -%}
+                {%- if block.settings.subtitle != blank -%}<p class="bs-tg__card-sub">{{ block.settings.subtitle }}</p>{%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.summary_heading != blank -%}
+        <h2 class="bs-tg__heading">{{ section.settings.summary_heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.summary_text != blank -%}
+        <p class="bs-tg__text">{{ section.settings.summary_text }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} 2. CONSISTENCY SPLIT {%- endcomment -%}
+  <div class="bs-tg__split">
+    <div class="bs-tg__media{% if section.settings.split_image == blank %} bs-tg__media--placeholder{% endif %}">
+      {%- if section.settings.split_image != blank -%}
+        {{ section.settings.split_image | image_url: width: 1400 | image_tag:
+          class: 'bs-tg__img--desktop',
+          loading: 'lazy',
+          widths: '400, 600, 800, 1000, 1400',
+          sizes: '(max-width: 749px) 100vw, 50vw',
+          alt: section.settings.split_image.alt | default: section.settings.split_heading | escape
+        }}
+      {%- endif -%}
+      {%- if section.settings.split_image_mobile != blank -%}
+        {{ section.settings.split_image_mobile | image_url: width: 1100 | image_tag:
+          class: 'bs-tg__img--mobile',
+          loading: 'lazy',
+          widths: '375, 550, 750, 1100',
+          sizes: '100vw',
+          alt: section.settings.split_image_mobile.alt | default: section.settings.split_heading | escape
+        }}
+      {%- endif -%}
+    </div>
+    <div class="bs-tg__content">
+      {%- if section.settings.split_label != blank -%}
+        <span class="bs-tg__label">{{ section.settings.split_label }}</span>
+      {%- endif -%}
+      {%- if section.settings.split_heading != blank -%}
+        <h2 class="bs-tg__split-heading">{{ section.settings.split_heading | newline_to_br }}</h2>
+      {%- endif -%}
+      {%- if section.settings.split_text != blank -%}
+        <p class="bs-tg__split-text">{{ section.settings.split_text }}</p>
+      {%- endif -%}
+      {%- if section.settings.split_tags != blank -%}
+        <div class="bs-tg__tags">
+          {%- assign tags = section.settings.split_tags | split: '|' -%}
+          {%- for tag in tags -%}
+            <span class="bs-tg__tag">{{ tag | strip }}</span>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "BS Ritual Together",
+  "tag": "section",
+  "class": "bs-section-ritual-together",
+  "settings": [
+    { "type": "header", "content": "1. How the Ritual Comes Together" },
+    { "type": "text", "id": "summary_label", "label": "Label", "default": "HOW THE RITUAL COMES TOGETHER" },
+    { "type": "text", "id": "summary_heading", "label": "Heading", "default": "Three Steps. One Ritual." },
+    { "type": "textarea", "id": "summary_text", "label": "Text", "default": "Designed to work beautifully together as an intentional approach to scalp care." },
+    { "type": "header", "content": "2. Consistency Becomes Ritual" },
+    { "type": "image_picker", "id": "split_image", "label": "Desktop image (left)" },
+    { "type": "image_picker", "id": "split_image_mobile", "label": "Mobile image", "info": "Se ficar vazia, usa a de desktop" },
+    { "type": "text", "id": "split_label", "label": "Label", "default": "MAKE IT YOUR RITUAL" },
+    { "type": "textarea", "id": "split_heading", "label": "Heading", "default": "Consistency Becomes Ritual." },
+    {
+      "type": "textarea",
+      "id": "split_text",
+      "label": "Text",
+      "default": "Scalp care doesn't need to be complicated. Create a moment for yourself, care for your scalp with intention and make the ritual your own."
+    },
+    { "type": "text", "id": "split_tags", "label": "Tagline items", "info": "Separa com |", "default": "YOUR SCALP | YOUR ROUTINE | YOUR CROWN" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "summary_bg", "label": "Summary background", "default": "#F7F2E7" },
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#F3ECDD" },
+    { "type": "color", "id": "split_bg", "label": "Split background", "default": "#F3ECDD" },
+    { "type": "color", "id": "heading_color", "label": "Headings", "default": "#1E3A2F" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2A2A24" },
+    { "type": "color", "id": "accent_color", "label": "Accent (gold)", "default": "#B8892E" },
+    { "type": "header", "content": "Padding (summary)" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding top", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding bottom", "default": 60 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Step card",
+      "limit": 4,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "HYDRATE" },
+        { "type": "text", "id": "subtitle", "label": "Product", "default": "Scalp Hydrator Mist" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Ritual Together",
+      "blocks": [
+        { "type": "card", "settings": { "title": "HYDRATE", "subtitle": "Scalp Hydrator Mist" } },
+        { "type": "card", "settings": { "title": "NOURISH", "subtitle": "Hair Growth Serum" } },
+        { "type": "card", "settings": { "title": "REVIVE", "subtitle": "The Scalp Reviver" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,397 @@
+{%- comment -%}
+  Botanical Saviour | Our Story: Sections finais num só template
+  Bloco 1: split "Thoughtfully Selected. Purposefully Used." + botão ingredientes
+  Bloco 2: CTA verde "This is more than a routine." + botão Shop the Ritual
+  Mobile: tudo empilhado e centrado.
+  Ficheiro: sections/bs-story-botanicals.liquid
+{%- endcomment -%}
+
+<style>
+  /* ---------- 1. SPLIT BOTANICALS ---------- */
+  .bs-bot-{{ section.id }} .bs-bot__split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: {{ section.settings.split_bg }};
+  }
+  .bs-bot-{{ section.id }} .bs-bot__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bs-bot-{{ section.id }} .bs-bot__media--placeholder {
+    min-height: 380px;
+    background: linear-gradient(135deg, #d9c9a8, #efe5cf);
+  }
+  .bs-bot-{{ section.id }} .bs-bot__img--mobile {
+    display: none;
+  }
+  .bs-bot-{{ section.id }} .bs-bot__content {
+    padding: 64px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .bs-bot-{{ section.id }} .bs-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 14px;
+  }
+  .bs-bot-{{ section.id }} .bs-bot__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.split_heading_color }};
+    font-size: clamp(26px, 2.6vw, 38px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+  }
+  .bs-bot-{{ section.id }} .bs-rule {
+    width: 44px;
+    height: 2px;
+    background: {{ section.settings.accent_color }};
+    border: 0;
+    margin: 0 0 22px;
+  }
+  .bs-bot-{{ section.id }} .bs-bot__text {
+    color: {{ section.settings.split_text_color }};
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 28px;
+    max-width: 440px;
+  }
+  .bs-bot-{{ section.id }} .bs-btn {
+    display: inline-block;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 28px;
+    transition: opacity 0.2s ease;
+  }
+  .bs-bot-{{ section.id }} .bs-btn:hover {
+    opacity: 0.85;
+  }
+  .bs-bot-{{ section.id }} .bs-btn--solid {
+    background: {{ section.settings.cta_bg }};
+    color: {{ section.settings.accent_light }};
+  }
+  .bs-bot-{{ section.id }} .bs-btn--outline {
+    border: 1px solid {{ section.settings.accent_light }};
+    color: {{ section.settings.accent_light }};
+    background: transparent;
+  }
+
+  /* ---------- 2. CTA VERDE ---------- */
+  .bs-bot-{{ section.id }} .bs-cta {
+    background-color: {{ section.settings.cta_bg }};
+  }
+  .bs-bot-{{ section.id }} .bs-cta__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 24px;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-content: center;
+    gap: 56px;
+    align-items: center;
+  }
+  .bs-bot-{{ section.id }} .bs-cta__icon img {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+  }
+  .bs-bot-{{ section.id }} .bs-cta__icon svg {
+    width: 84px;
+    height: 84px;
+    stroke: {{ section.settings.accent_light }};
+  }
+  .bs-bot-{{ section.id }} .bs-cta__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.cta_text_color }};
+    margin-bottom: 10px;
+  }
+  .bs-bot-{{ section.id }} .bs-cta__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.accent_light }};
+    font-size: clamp(24px, 2.6vw, 36px);
+    line-height: 1.25;
+    margin: 0 0 12px;
+  }
+  .bs-bot-{{ section.id }} .bs-cta__rule {
+    width: 44px;
+    height: 2px;
+    background: {{ section.settings.accent_light }};
+    border: 0;
+    margin: 0;
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media screen and (max-width: 749px) {
+    .bs-bot-{{ section.id }} .bs-bot__split {
+      grid-template-columns: 1fr;
+    }
+    {%- if section.settings.split_image_mobile != blank -%}
+    .bs-bot-{{ section.id }} .bs-bot__img--desktop {
+      display: none;
+    }
+    .bs-bot-{{ section.id }} .bs-bot__img--mobile {
+      display: block;
+    }
+    {%- endif -%}
+    .bs-bot-{{ section.id }} .bs-bot__media img {
+      height: auto;
+    }
+    .bs-bot-{{ section.id }} .bs-bot__media--placeholder {
+      min-height: 240px;
+    }
+    .bs-bot-{{ section.id }} .bs-bot__content {
+      padding: 44px 24px;
+      text-align: center;
+      align-items: center;
+    }
+    .bs-bot-{{ section.id }} .bs-rule {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .bs-bot-{{ section.id }} .bs-bot__text {
+      max-width: 100%;
+    }
+    .bs-bot-{{ section.id }} .bs-cta__inner {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 48px 24px;
+      text-align: center;
+      justify-items: center;
+    }
+    .bs-bot-{{ section.id }} .bs-cta__icon img,
+    .bs-bot-{{ section.id }} .bs-cta__icon svg {
+      width: 64px;
+      height: 64px;
+    }
+    .bs-bot-{{ section.id }} .bs-cta__rule {
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<div class="bs-bot-{{ section.id }}">
+
+  {%- comment -%} 1. SPLIT BOTANICALS {%- endcomment -%}
+  <div class="bs-bot__split">
+    <div class="bs-bot__media{% if section.settings.split_image == blank %} bs-bot__media--placeholder{% endif %}">
+      {%- if section.settings.split_image != blank -%}
+        {{ section.settings.split_image | image_url: width: 1400 | image_tag:
+          class: 'bs-bot__img--desktop',
+          loading: 'lazy',
+          widths: '400, 600, 800, 1000, 1400',
+          sizes: '(max-width: 749px) 100vw, 50vw',
+          alt: section.settings.split_image.alt | default: section.settings.split_heading | escape
+        }}
+      {%- endif -%}
+      {%- if section.settings.split_image_mobile != blank -%}
+        {{ section.settings.split_image_mobile | image_url: width: 1100 | image_tag:
+          class: 'bs-bot__img--mobile',
+          loading: 'lazy',
+          widths: '375, 550, 750, 1100',
+          sizes: '100vw',
+          alt: section.settings.split_image_mobile.alt | default: section.settings.split_heading | escape
+        }}
+      {%- endif -%}
+    </div>
+    <div class="bs-bot__content">
+      {%- if section.settings.split_label != blank -%}
+        <span class="bs-label">{{ section.settings.split_label }}</span>
+      {%- endif -%}
+      {%- if section.settings.split_heading != blank -%}
+        <h2 class="bs-bot__heading">{{ section.settings.split_heading }}</h2>
+      {%- endif -%}
+      <hr class="bs-rule">
+      {%- if section.settings.split_text != blank -%}
+        <p class="bs-bot__text">{{ section.settings.split_text }}</p>
+      {%- endif -%}
+      {%- if section.settings.split_btn_text != blank -%}
+        <a class="bs-btn bs-btn--solid" href="{{ section.settings.split_btn_link | default: '#' }}">{{ section.settings.split_btn_text }} &rarr;</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} 2. CTA VERDE {%- endcomment -%}
+  <div class="bs-cta">
+    <div class="bs-cta__inner">
+      <div class="bs-cta__icon">
+        {%- if section.settings.cta_icon != blank -%}
+          {{ section.settings.cta_icon | image_url: width: 168 | image_tag: loading: 'lazy', alt: 'Botanical Saviour' }}
+        {%- else -%}
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="0.9" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 22V7M12 7c0-3.5 2.3-6 6-6 0 3.5-2.3 6-6 6Zm0 0C12 3.5 9.7 1 6 1c0 3.5 2.3 6 6 6Zm0 6c0-3 2-5 5-5 0 3-2 5-5 5Zm0 0c0-3-2-5-5-5 0 3 2 5 5 5Zm0 6c0-2.5 1.7-4 4.2-4 0 2.5-1.7 4-4.2 4Zm0 0c0-2.5-1.7-4-4.2-4 0 2.5 1.7 4 4.2 4Z"/>
+          </svg>
+        {%- endif -%}
+      </div>
+      <div>
+        {%- if section.settings.cta_label != blank -%}
+          <span class="bs-cta__label">{{ section.settings.cta_label }}</span>
+        {%- endif -%}
+        {%- if section.settings.cta_heading != blank -%}
+          <h2 class="bs-cta__heading">{{ section.settings.cta_heading | newline_to_br }}</h2>
+        {%- endif -%}
+        <hr class="bs-cta__rule">
+      </div>
+      {%- if section.settings.cta_btn_text != blank -%}
+        <a class="bs-btn bs-btn--outline" href="{{ section.settings.cta_btn_link | default: '#' }}">{{ section.settings.cta_btn_text }} &rarr;</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "BS Story Botanicals",
+  "tag": "section",
+  "class": "bs-section-story-botanicals",
+  "settings": [
+    {
+      "type": "header",
+      "content": "1. Split Botanicals"
+    },
+    {
+      "type": "image_picker",
+      "id": "split_image",
+      "label": "Desktop image (left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "split_image_mobile",
+      "label": "Mobile image",
+      "info": "Se ficar vazia, o mobile usa a imagem de desktop"
+    },
+    {
+      "type": "text",
+      "id": "split_label",
+      "label": "Label",
+      "default": "ROOTED IN BOTANICALS"
+    },
+    {
+      "type": "textarea",
+      "id": "split_heading",
+      "label": "Heading",
+      "default": "Thoughtfully Selected. Purposefully Used."
+    },
+    {
+      "type": "textarea",
+      "id": "split_text",
+      "label": "Text",
+      "default": "We carefully choose botanical ingredients known for their ability to nourish, soothe and support scalp and hair health, because what goes into your routine matters."
+    },
+    {
+      "type": "text",
+      "id": "split_btn_text",
+      "label": "Button text",
+      "default": "DISCOVER OUR INGREDIENTS"
+    },
+    {
+      "type": "url",
+      "id": "split_btn_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "2. CTA verde"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_icon",
+      "label": "Icon (optional)",
+      "info": "PNG do logo em dourado. Sem imagem, usa a folha SVG por defeito."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Label",
+      "default": "ROOTED IN CARE"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_heading",
+      "label": "Heading",
+      "info": "Cada linha do campo é uma linha no ecrã (usa Enter para separar as frases)",
+      "default": "This is more than a routine.\nIt's a ritual for your crown."
+    },
+    {
+      "type": "text",
+      "id": "cta_btn_text",
+      "label": "Button text",
+      "default": "SHOP THE RITUAL"
+    },
+    {
+      "type": "url",
+      "id": "cta_btn_link",
+      "label": "Button link",
+      "info": "Aponta para a page The Ritual ou para o produto The Complete Scalp Ritual"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (gold)",
+      "default": "#B8892E"
+    },
+    {
+      "type": "color",
+      "id": "accent_light",
+      "label": "Accent light (gold on green)",
+      "default": "#D3A94C"
+    },
+    {
+      "type": "color",
+      "id": "split_bg",
+      "label": "Split background",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "split_heading_color",
+      "label": "Split heading",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "split_text_color",
+      "label": "Split text",
+      "default": "#2A2A24"
+    },
+    {
+      "type": "color",
+      "id": "cta_bg",
+      "label": "CTA background",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "cta_text_color",
+      "label": "CTA label color",
+      "default": "#EFE9DA"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Story Botanicals"
+    }
+  ]
+}
+{% endschema %}

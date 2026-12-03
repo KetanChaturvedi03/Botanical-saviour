@@ -1,0 +1,214 @@
+{%- comment -%}
+  Botanical Saviour | Product page: CTA final "Complete Your Ritual"
+  Split: foto dos produtos à esquerda edge-to-edge, painel verde à direita com
+  label dourado serif, heading "Hydrate. Nourish. Revive.", duas linhas de texto,
+  botão dourado SHOP THE COMPLETE RITUAL e folha decorativa (Google icon ou imagem).
+  Imagens desktop/mobile. Mobile: foto em cima, painel centrado.
+  Ficheiro: sections/bs-product-cta.liquid
+{%- endcomment -%}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..400,0..1,0&display=swap">
+
+<style>
+  .bs-pc-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__media {
+    order: {% if section.settings.image_side == 'right' %}2{% else %}1{% endif %};
+    background: #E9DFC9;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__panel {
+    order: {% if section.settings.image_side == 'right' %}1{% else %}2{% endif %};
+  }
+  .bs-pc-{{ section.id }} .bs-pc__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__media img.bs-pc__img--mobile {
+    display: none;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__panel {
+    background-color: {{ section.settings.panel_bg }};
+    padding: 56px 56px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__label {
+    font-family: var(--font-heading-family, serif);
+    font-size: 20px;
+    color: {{ section.settings.accent_color }} !important;
+    margin: 0 0 10px;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }} !important;
+    font-size: clamp(26px, 2.8vw, 40px);
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__line {
+    color: {{ section.settings.text_color }} !important;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 8px;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__btn {
+    display: inline-block;
+    margin-top: 16px;
+    background: {{ section.settings.button_bg }};
+    color: {{ section.settings.button_text }} !important;
+    border-radius: 12px;
+    padding: 15px 28px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__btn:hover {
+    opacity: 0.88;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__leaf {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__leaf .material-symbols-outlined {
+    color: {{ section.settings.accent_color }};
+    font-size: 110px;
+    font-variation-settings: 'FILL' 0, 'wght' 100, 'GRAD' 0, 'opsz' 48;
+    opacity: 0.9;
+  }
+  .bs-pc-{{ section.id }} .bs-pc__leaf img {
+    width: 110px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  @media screen and (max-width: 989px) {
+    .bs-pc-{{ section.id }} .bs-pc__leaf {
+      display: none;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .bs-pc-{{ section.id }} {
+      grid-template-columns: 1fr;
+    }
+    .bs-pc-{{ section.id }} .bs-pc__media {
+      order: 1;
+    }
+    .bs-pc-{{ section.id }} .bs-pc__media img {
+      height: auto;
+    }
+    {%- if section.settings.image_mobile != blank -%}
+    .bs-pc-{{ section.id }} .bs-pc__media img.bs-pc__img--desktop { display: none; }
+    .bs-pc-{{ section.id }} .bs-pc__media img.bs-pc__img--mobile { display: block; }
+    {%- endif -%}
+    .bs-pc-{{ section.id }} .bs-pc__panel {
+      order: 2;
+      padding: 44px 24px;
+      text-align: center;
+      justify-content: center;
+    }
+  }
+</style>
+
+<div class="bs-pc-{{ section.id }}">
+  <div class="bs-pc__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1400 | image_tag:
+        class: 'bs-pc__img--desktop',
+        loading: 'lazy',
+        widths: '400, 600, 800, 1000, 1400',
+        sizes: '(max-width: 749px) 100vw, 50vw',
+        alt: section.settings.heading | escape
+      }}
+    {%- endif -%}
+    {%- if section.settings.image_mobile != blank -%}
+      {{ section.settings.image_mobile | image_url: width: 1100 | image_tag:
+        class: 'bs-pc__img--mobile',
+        loading: 'lazy',
+        widths: '375, 550, 750, 1100',
+        sizes: '100vw',
+        alt: section.settings.heading | escape
+      }}
+    {%- endif -%}
+  </div>
+
+  <div class="bs-pc__panel">
+    <div>
+      {%- if section.settings.label != blank -%}
+        <p class="bs-pc__label">{{ section.settings.label }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bs-pc__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.line1 != blank -%}
+        <p class="bs-pc__line">{{ section.settings.line1 }}</p>
+      {%- endif -%}
+      {%- if section.settings.line2 != blank -%}
+        <p class="bs-pc__line">{{ section.settings.line2 }}</p>
+      {%- endif -%}
+      {%- if section.settings.btn_text != blank -%}
+        <a class="bs-pc__btn" href="{{ section.settings.btn_link | default: '#' }}">{{ section.settings.btn_text }} &rarr;</a>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.leaf_image != blank -%}
+      <div class="bs-pc__leaf">
+        {{ section.settings.leaf_image | image_url: width: 220 | image_tag: loading: 'lazy', alt: '' }}
+      </div>
+    {%- elsif section.settings.leaf_icon != blank -%}
+      <div class="bs-pc__leaf">
+        <span class="material-symbols-outlined" aria-hidden="true">{{ section.settings.leaf_icon | strip }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS Product CTA",
+  "tag": "section",
+  "class": "bs-section-product-cta",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Complete Your Ritual" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Hydrate. Nourish. Revive." },
+    { "type": "text", "id": "line1", "label": "Line 1", "default": "Stronger roots. Healthier hair. Every day." },
+    { "type": "text", "id": "line2", "label": "Line 2", "default": "Hair Growth Serum + Scalp Hydrator Mist + The Scalp Reviver" },
+    { "type": "text", "id": "btn_text", "label": "Button text", "default": "SHOP THE COMPLETE RITUAL" },
+    { "type": "url", "id": "btn_link", "label": "Button link", "info": "Produto The Complete Scalp Ritual" },
+    { "type": "header", "content": "Images" },
+    { "type": "image_picker", "id": "image", "label": "Desktop image (products)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Se ficar vazia, usa a de desktop" },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "Image side (desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    { "type": "header", "content": "Decorative leaf" },
+    { "type": "text", "id": "leaf_icon", "label": "Google icon name", "info": "Vazio = sem folha", "default": "eco" },
+    { "type": "image_picker", "id": "leaf_image", "label": "Leaf image (optional)", "info": "Ex: a folha do logo em dourado. Ganha prioridade sobre o Google icon" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "panel_bg", "label": "Panel background", "default": "#1E3A2F" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#F3ECDD" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#E4DCC8" },
+    { "type": "color", "id": "accent_color", "label": "Accent (gold)", "default": "#D3A94C" },
+    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#C9973F" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#1E3A2F" }
+  ],
+  "presets": [ { "name": "BS Product CTA" } ],
+  "enabled_on": {
+    "templates": ["product"]
+  }
+}
+{% endschema %}

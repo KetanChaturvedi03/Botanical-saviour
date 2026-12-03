@@ -1,0 +1,167 @@
+{%- comment -%}
+  Botanical Saviour | Product page: "KEY BENEFITS"
+  Heading centrado em caps + 4 itens com Google icon dourado, título caps e texto.
+  Blocks editáveis (dropdown de ícones + custom). Mobile: 2x2.
+  Ficheiro: sections/bs-product-benefits.liquid
+{%- endcomment -%}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..400,0..1,0&display=swap">
+
+<style>
+  .bs-pb-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    {%- if section.settings.show_divider -%}
+    border-bottom: 1px solid rgba(30, 58, 47, 0.15);
+    {%- endif -%}
+  }
+  .bs-pb-{{ section.id }} .bs-pb__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    text-align: center;
+  }
+  .bs-pb-{{ section.id }} .bs-pb__heading {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }} !important;
+    margin: 0 0 32px;
+  }
+  .bs-pb-{{ section.id }} .bs-pb__grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, 1fr);
+    gap: 24px;
+  }
+  .bs-pb-{{ section.id }} .bs-pb__item .material-symbols-outlined {
+    color: {{ section.settings.accent_color }};
+    font-size: 36px;
+    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 40;
+    display: block;
+    margin: 0 auto 14px;
+  }
+  .bs-pb-{{ section.id }} .bs-pb__item img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 14px;
+  }
+  .bs-pb-{{ section.id }} .bs-pb__title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }} !important;
+    margin: 0 0 6px;
+  }
+  .bs-pb-{{ section.id }} .bs-pb__text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: {{ section.settings.text_color }} !important;
+    margin: 0 auto;
+    max-width: 170px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .bs-pb-{{ section.id }} .bs-pb__inner {
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 20px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+    }
+    .bs-pb-{{ section.id }} .bs-pb__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 12px;
+    }
+    .bs-pb-{{ section.id }} .bs-pb__heading {
+      margin-bottom: 24px;
+    }
+    .bs-pb-{{ section.id }} .bs-pb__text {
+      font-size: 12px;
+    }
+  }
+</style>
+
+<div class="bs-pb-{{ section.id }}">
+  <div class="bs-pb__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="bs-pb__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <div class="bs-pb__grid">
+      {%- for block in section.blocks -%}
+        <div class="bs-pb__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon_image != blank -%}
+            {{ block.settings.icon_image | image_url: width: 72 | image_tag: loading: 'lazy', alt: block.settings.title | escape }}
+          {%- else -%}
+            {%- assign g_icon = block.settings.icon_custom | default: block.settings.icon -%}
+            <span class="material-symbols-outlined" aria-hidden="true">{{ g_icon | strip }}</span>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}<p class="bs-pb__title">{{ block.settings.title }}</p>{%- endif -%}
+          {%- if block.settings.text != blank -%}<p class="bs-pb__text">{{ block.settings.text | newline_to_br }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS Product Benefits",
+  "tag": "section",
+  "class": "bs-section-product-benefits",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "KEY BENEFITS" },
+    { "type": "checkbox", "id": "show_divider", "label": "Divider line below section", "default": true },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F3ECDD" },
+    { "type": "color", "id": "heading_color", "label": "Headings", "default": "#1E3A2F" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2A2A24" },
+    { "type": "color", "id": "accent_color", "label": "Icons (gold)", "default": "#B8892E" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 120, "step": 10, "unit": "px", "label": "Padding top", "default": 50 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 120, "step": 10, "unit": "px", "label": "Padding bottom", "default": 50 }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "water_drop", "label": "Gota (water_drop)" },
+            { "value": "humidity_mid", "label": "Gota com ondas (humidity_mid)" },
+            { "value": "eco", "label": "Folha (eco)" },
+            { "value": "spa", "label": "Flor spa (spa)" },
+            { "value": "potted_plant", "label": "Planta (potted_plant)" },
+            { "value": "grass", "label": "Erva (grass)" },
+            { "value": "favorite", "label": "Coração (favorite)" },
+            { "value": "self_improvement", "label": "Meditação (self_improvement)" },
+            { "value": "autorenew", "label": "Setas circulares (autorenew)" },
+            { "value": "verified", "label": "Selo (verified)" },
+            { "value": "star", "label": "Estrela (star)" },
+            { "value": "schedule", "label": "Relógio (schedule)" }
+          ],
+          "default": "water_drop"
+        },
+        { "type": "text", "id": "icon_custom", "label": "Custom Google icon name (optional)" },
+        { "type": "image_picker", "id": "icon_image", "label": "Icon image (optional)" },
+        { "type": "text", "id": "title", "label": "Title", "default": "NOURISH" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Supports a cared-for\nscalp" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Product Benefits",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "water_drop", "title": "NOURISH", "text": "Supports a cared-for\nscalp" } },
+        { "type": "benefit", "settings": { "icon": "eco", "title": "RESTORE", "text": "Helps maintain\nscalp balance" } },
+        { "type": "benefit", "settings": { "icon": "grass", "title": "STRENGTHEN", "text": "Supports healthier-\nlooking hair" } },
+        { "type": "benefit", "settings": { "icon": "spa", "title": "RITUALISE", "text": "Designed for consistent\nscalp care" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

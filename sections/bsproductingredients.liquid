@@ -1,0 +1,357 @@
+{%- comment -%}
+  Botanical Saviour | Product page: "INGREDIENTS" + "CUSTOMER REVIEWS"
+  Esquerda: heading caps, texto, link dourado e imagem ao lado.
+  Direita: heading caps, linha de rating (opcional) e carrossel de citações
+  com setas e dots (blocks "Review").
+  IMPORTANTE: usa apenas reviews REAIS de clientes; os campos vêm vazios.
+  Mobile: tudo empilhado e centrado.
+  Ficheiro: sections/bs-product-ingredients-reviews.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-ir-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    overflow-x: clip;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__inner,
+  .bs-ir-{{ section.id }} .bs-ir__inner > *,
+  .bs-ir-{{ section.id }} .bs-ir__left > * {
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__head {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }} !important;
+    margin: 0 0 16px;
+  }
+
+  /* ---------- INGREDIENTS ---------- */
+  .bs-ir-{{ section.id }} .bs-ir__left {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__ing {
+    padding: {{ section.settings.padding_y }}px 32px {{ section.settings.padding_y }}px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__text,
+  .bs-ir-{{ section.id }} .bs-ir__text p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: {{ section.settings.text_color }} !important;
+    margin: 0 0 18px;
+    max-width: 300px;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__link {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }} !important;
+    text-decoration: none;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__link:hover {
+    text-decoration: underline;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__media {
+    min-height: 240px;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .bs-ir-{{ section.id }} .bs-ir__rev {
+    padding: {{ section.settings.padding_y }}px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__stars {
+    color: {{ section.settings.accent_color }};
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__rating-text {
+    font-size: 13px;
+    color: {{ section.settings.text_color }} !important;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__slider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__arrow {
+    flex: 0 0 auto;
+    background: none;
+    border: 0;
+    color: {{ section.settings.heading_color }};
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 6px;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__track {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__track::-webkit-scrollbar { display: none; }
+  .bs-ir-{{ section.id }} .bs-ir__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__quote {
+    font-size: 16px;
+    line-height: 1.6;
+    color: {{ section.settings.heading_color }} !important;
+    margin: 0 0 10px;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__author {
+    font-size: 13px;
+    color: {{ section.settings.text_color }} !important;
+    margin: 0;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: rgba(30, 58, 47, 0.2);
+    cursor: pointer;
+  }
+  .bs-ir-{{ section.id }} .bs-ir__dot.is-active {
+    background: {{ section.settings.accent_color }};
+  }
+
+  @media screen and (max-width: 989px) {
+    .bs-ir-{{ section.id }} .bs-ir__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .bs-ir-{{ section.id }} .bs-ir__left {
+      grid-template-columns: 1fr;
+    }
+    .bs-ir-{{ section.id }} .bs-ir__ing,
+    .bs-ir-{{ section.id }} .bs-ir__rev {
+      width: 100%;
+      padding: 36px 20px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+    }
+    .bs-ir-{{ section.id }} .bs-ir__head {
+      text-align: center;
+    }
+    .bs-ir-{{ section.id }} .bs-ir__text,
+    .bs-ir-{{ section.id }} .bs-ir__text p {
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .bs-ir-{{ section.id }} .bs-ir__link {
+      display: inline-block;
+      margin: 0 auto;
+    }
+    .bs-ir-{{ section.id }} .bs-ir__media {
+      min-height: 0;
+    }
+    .bs-ir-{{ section.id }} .bs-ir__media img {
+      height: auto;
+    }
+    .bs-ir-{{ section.id }} .bs-ir__rating {
+      justify-content: center;
+    }
+    .bs-ir-{{ section.id }} .bs-ir__dots {
+      justify-content: center;
+    }
+  }
+</style>
+
+<div class="bs-ir-{{ section.id }}" id="bs-ir-{{ section.id }}">
+  <div class="bs-ir__inner">
+
+    <div class="bs-ir__left">
+      <div class="bs-ir__ing">
+        <h2 class="bs-ir__head">{{ section.settings.ing_heading }}</h2>
+        {%- if section.settings.ing_text != blank -%}
+          <div class="bs-ir__text">{{ section.settings.ing_text }}</div>
+        {%- endif -%}
+        {%- if section.settings.ing_link_text != blank -%}
+          <a class="bs-ir__link" href="{{ section.settings.ing_link | default: '#' }}">{{ section.settings.ing_link_text }} &rarr;</a>
+        {%- endif -%}
+      </div>
+      <div class="bs-ir__media">
+        {%- if section.settings.ing_image != blank -%}
+          {{ section.settings.ing_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(max-width: 749px) 100vw, 320px', alt: section.settings.ing_heading | escape }}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="bs-ir__rev">
+      <h2 class="bs-ir__head">{{ section.settings.rev_heading }}</h2>
+      {%- if section.settings.rating_text != blank -%}
+        <div class="bs-ir__rating">
+          <span class="bs-ir__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="bs-ir__rating-text">{{ section.settings.rating_text }}</span>
+        </div>
+      {%- endif -%}
+
+      {%- assign rev_count = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.quote != blank -%}{%- assign rev_count = rev_count | plus: 1 -%}{%- endif -%}
+      {%- endfor -%}
+
+      {%- if rev_count > 0 -%}
+        <div class="bs-ir__slider">
+          <button type="button" class="bs-ir__arrow" data-prev aria-label="Previous">&#10094;</button>
+          <div class="bs-ir__track" data-track>
+            {%- for block in section.blocks -%}
+              {%- if block.settings.quote != blank -%}
+                <div class="bs-ir__slide" {{ block.shopify_attributes }}>
+                  <p class="bs-ir__quote">"{{ block.settings.quote }}"</p>
+                  {%- if block.settings.author != blank -%}
+                    <p class="bs-ir__author">- {{ block.settings.author }}</p>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <button type="button" class="bs-ir__arrow" data-next aria-label="Next">&#10095;</button>
+        </div>
+        <div class="bs-ir__dots" data-dots></div>
+      {%- elsif request.design_mode -%}
+        <p class="bs-ir__author">Adiciona blocks "Review" com citações reais de clientes para o carrossel aparecer.</p>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('bs-ir-{{ section.id }}');
+    if (!root) return;
+    var track = root.querySelector('[data-track]');
+    if (!track) return;
+    var dotsWrap = root.querySelector('[data-dots]');
+    var slides = track.children;
+
+    function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function goTo(i) {
+      if (i < 0) i = slides.length - 1;
+      if (i > slides.length - 1) i = 0;
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    }
+    root.querySelector('[data-prev]').addEventListener('click', function () { goTo(idx() - 1); });
+    root.querySelector('[data-next]').addEventListener('click', function () { goTo(idx() + 1); });
+
+    if (dotsWrap) {
+      for (var i = 0; i < slides.length; i++) {
+        (function (n) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'bs-ir__dot' + (n === 0 ? ' is-active' : '');
+          b.setAttribute('aria-label', 'Review ' + (n + 1));
+          b.addEventListener('click', function () { goTo(n); });
+          dotsWrap.appendChild(b);
+        })(i);
+      }
+      track.addEventListener('scroll', function () {
+        window.requestAnimationFrame(function () {
+          var current = idx();
+          for (var i = 0; i < dotsWrap.children.length; i++) {
+            dotsWrap.children[i].classList.toggle('is-active', i === current);
+          }
+        });
+      }, { passive: true });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "BS Ingredients + Reviews",
+  "tag": "section",
+  "class": "bs-section-ingredients-reviews",
+  "settings": [
+    { "type": "header", "content": "Ingredients" },
+    { "type": "text", "id": "ing_heading", "label": "Heading", "default": "INGREDIENTS" },
+    {
+      "type": "richtext",
+      "id": "ing_text",
+      "label": "Text",
+      "default": "<p>A blend of botanical actives and essential oils selected to nourish the scalp and support the look of stronger, healthier hair.</p>"
+    },
+    { "type": "text", "id": "ing_link_text", "label": "Link text", "default": "VIEW FULL INGREDIENT LIST" },
+    { "type": "url", "id": "ing_link", "label": "Link", "info": "Ex: âncora para o accordion Ingredients ou page Ingredients" },
+    { "type": "image_picker", "id": "ing_image", "label": "Image" },
+    { "type": "header", "content": "Reviews" },
+    { "type": "text", "id": "rev_heading", "label": "Heading", "default": "CUSTOMER REVIEWS" },
+    { "type": "text", "id": "rating_text", "label": "Rating text", "info": "Ex: 4.9 (128 reviews). Deixa VAZIO até haver reviews reais; vazio esconde as estrelas." },
+    { "type": "paragraph", "content": "Usa apenas reviews reais de clientes. Citações inventadas não podem ir para a loja." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F7F2E7" },
+    { "type": "color", "id": "heading_color", "label": "Headings / quotes", "default": "#1E3A2F" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2A2A24" },
+    { "type": "color", "id": "accent_color", "label": "Accent (gold)", "default": "#B8892E" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_y", "min": 20, "max": 100, "step": 10, "unit": "px", "label": "Vertical padding", "default": 50 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote (review real do cliente)" },
+        { "type": "text", "id": "author", "label": "Name" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Ingredients + Reviews",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review" },
+        { "type": "review" }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  }
+}
+{% endschema %}

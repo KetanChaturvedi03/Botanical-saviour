@@ -1,0 +1,436 @@
+{%- comment -%}
+  Botanical Saviour | Homepage: "Loved by Our Community" + "Frequently Asked Questions"
+  Esquerda: heading serif, 5 estrelas douradas e carrossel de reviews (blocks "Review",
+  setas + dots + deslize + auto scroll). Direita: accordion em 2 colunas (blocks "Question").
+  Mobile: review centrada em cima, perguntas numa coluna.
+  IMPORTANTE: as citações devem ser reviews REAIS fornecidas pela cliente.
+  Ficheiro: sections/bs-home-faq.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-hf-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-hf-{{ section.id }} .bs-hf__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }} !important;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.25;
+    margin: 0 0 18px;
+  }
+
+  /* ---------- REVIEW (carrossel) ---------- */
+  .bs-hf-{{ section.id }} .bs-hf__review {
+    text-align: center;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__stars {
+    color: {{ section.settings.accent_color }};
+    font-size: 18px;
+    letter-spacing: 4px;
+    margin: 0 0 14px;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__rev-slider {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__rev-arrow {
+    flex: 0 0 auto;
+    background: none;
+    border: 0;
+    color: {{ section.settings.heading_color }};
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 6px 4px;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__rev-track {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__rev-track::-webkit-scrollbar { display: none; }
+  .bs-hf-{{ section.id }} .bs-hf__rev-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__quote {
+    color: {{ section.settings.text_color }} !important;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 8px;
+    max-width: 240px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__author {
+    color: {{ section.settings.text_color }} !important;
+    font-size: 13px;
+    opacity: 0.8;
+    margin: 0;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__rev-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__rev-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: rgba(30, 58, 47, 0.2);
+    cursor: pointer;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__rev-dot.is-active {
+    background: {{ section.settings.accent_color }};
+  }
+
+  /* ---------- FAQ ---------- */
+  .bs-hf-{{ section.id }} .bs-hf__faq-head {
+    text-align: center;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 56px;
+    align-items: start;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__col + .bs-hf__col {
+    border-left: 1px solid rgba(30, 58, 47, 0.12);
+    padding-left: 56px;
+    margin-left: -28px;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__item {
+    border-bottom: 1px solid rgba(30, 58, 47, 0.15);
+  }
+  .bs-hf-{{ section.id }} .bs-hf__item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: {{ section.settings.heading_color }} !important;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__plus {
+    position: relative;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__plus::before,
+  .bs-hf-{{ section.id }} .bs-hf__plus::after {
+    content: "";
+    position: absolute;
+    background: {{ section.settings.accent_color }};
+    transition: transform 0.25s ease;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__plus::before {
+    left: 0; top: 6px; width: 14px; height: 2px;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__plus::after {
+    left: 6px; top: 0; width: 2px; height: 14px;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__item[open] .bs-hf__plus::after {
+    transform: rotate(90deg);
+  }
+  .bs-hf-{{ section.id }} .bs-hf__answer,
+  .bs-hf-{{ section.id }} .bs-hf__answer p {
+    color: {{ section.settings.text_color }} !important;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+    padding: 0 4px 16px;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__answer p {
+    padding: 0 0 10px;
+  }
+  .bs-hf-{{ section.id }} .bs-hf__answer p:last-child {
+    padding-bottom: 0;
+  }
+
+  @media screen and (max-width: 989px) {
+    .bs-hf-{{ section.id }} .bs-hf__inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .bs-hf-{{ section.id }} .bs-hf__review-wrap {
+      text-align: center;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .bs-hf-{{ section.id }} .bs-hf__inner {
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 20px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+    }
+    .bs-hf-{{ section.id }} .bs-hf__cols {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .bs-hf-{{ section.id }} .bs-hf__col + .bs-hf__col {
+      border-left: 0;
+      padding-left: 0;
+      margin-left: 0;
+    }
+  }
+</style>
+
+{%- assign questions = section.blocks | where: 'type', 'question' -%}
+{%- assign reviews = section.blocks | where: 'type', 'review' -%}
+{%- assign half = questions.size | plus: 1 | divided_by: 2 -%}
+{%- assign rev_count = 0 -%}
+{%- for block in reviews -%}
+  {%- if block.settings.quote != blank -%}{%- assign rev_count = rev_count | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+
+<div class="bs-hf-{{ section.id }}" id="bs-hf-{{ section.id }}">
+  <div class="bs-hf__inner">
+
+    <div class="bs-hf__review-wrap">
+      {%- if section.settings.review_heading != blank -%}
+        <h2 class="bs-hf__heading" style="text-align:center;">{{ section.settings.review_heading }}</h2>
+      {%- endif -%}
+      <div class="bs-hf__review">
+        {%- if section.settings.show_stars -%}
+          <p class="bs-hf__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        {%- endif -%}
+
+        {%- if rev_count > 0 -%}
+          <div class="bs-hf__rev-slider">
+            {%- if rev_count > 1 -%}
+              <button type="button" class="bs-hf__rev-arrow" data-rev-prev aria-label="Previous review">&#10094;</button>
+            {%- endif -%}
+            <div class="bs-hf__rev-track" data-rev-track>
+              {%- for block in reviews -%}
+                {%- if block.settings.quote != blank -%}
+                  <div class="bs-hf__rev-slide" {{ block.shopify_attributes }}>
+                    <p class="bs-hf__quote">{{ block.settings.quote | newline_to_br }}</p>
+                    {%- if block.settings.author != blank -%}
+                      <p class="bs-hf__author">- {{ block.settings.author }}</p>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            {%- if rev_count > 1 -%}
+              <button type="button" class="bs-hf__rev-arrow" data-rev-next aria-label="Next review">&#10095;</button>
+            {%- endif -%}
+          </div>
+          {%- if rev_count > 1 -%}
+            <div class="bs-hf__rev-dots" data-rev-dots></div>
+          {%- endif -%}
+        {%- elsif section.settings.quote != blank -%}
+          <p class="bs-hf__quote">{{ section.settings.quote | newline_to_br }}</p>
+          {%- if section.settings.author != blank -%}
+            <p class="bs-hf__author">- {{ section.settings.author }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="bs-hf__faq">
+      {%- if section.settings.faq_heading != blank -%}
+        <div class="bs-hf__faq-head">
+          <h2 class="bs-hf__heading">{{ section.settings.faq_heading }}</h2>
+        </div>
+      {%- endif -%}
+      <div class="bs-hf__cols">
+        <div class="bs-hf__col">
+          {%- for block in questions limit: half -%}
+            <details class="bs-hf__item" {{ block.shopify_attributes }}>
+              <summary><span>{{ block.settings.question }}</span><span class="bs-hf__plus" aria-hidden="true"></span></summary>
+              <div class="bs-hf__answer">{{ block.settings.answer }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+        <div class="bs-hf__col">
+          {%- for block in questions offset: half -%}
+            <details class="bs-hf__item" {{ block.shopify_attributes }}>
+              <summary><span>{{ block.settings.question }}</span><span class="bs-hf__plus" aria-hidden="true"></span></summary>
+              <div class="bs-hf__answer">{{ block.settings.answer }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('bs-hf-{{ section.id }}');
+    if (!root) return;
+    var track = root.querySelector('[data-rev-track]');
+    if (!track || track.children.length < 2) return;
+    var dotsWrap = root.querySelector('[data-rev-dots]');
+    var slides = track.children;
+    var autoplay = {{ section.settings.rev_autoplay | json }};
+    var interval = {{ section.settings.rev_interval | times: 1000 }};
+    var timer = null, paused = false;
+
+    function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function goTo(i) {
+      if (i < 0) i = slides.length - 1;
+      if (i > slides.length - 1) i = 0;
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    }
+    var prev = root.querySelector('[data-rev-prev]');
+    var next = root.querySelector('[data-rev-next]');
+    if (prev) prev.addEventListener('click', function () { goTo(idx() - 1); restart(); });
+    if (next) next.addEventListener('click', function () { goTo(idx() + 1); restart(); });
+
+    if (dotsWrap) {
+      for (var i = 0; i < slides.length; i++) {
+        (function (n) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'bs-hf__rev-dot' + (n === 0 ? ' is-active' : '');
+          b.setAttribute('aria-label', 'Review ' + (n + 1));
+          b.addEventListener('click', function () { goTo(n); restart(); });
+          dotsWrap.appendChild(b);
+        })(i);
+      }
+      track.addEventListener('scroll', function () {
+        window.requestAnimationFrame(function () {
+          var current = idx();
+          for (var i = 0; i < dotsWrap.children.length; i++) {
+            dotsWrap.children[i].classList.toggle('is-active', i === current);
+          }
+        });
+      }, { passive: true });
+    }
+
+    function start() {
+      if (!autoplay) return;
+      stop();
+      timer = setInterval(function () { if (!paused) goTo(idx() + 1); }, interval);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function restart() { stop(); start(); }
+    track.addEventListener('mouseenter', function () { paused = true; });
+    track.addEventListener('mouseleave', function () { paused = false; });
+    track.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    track.addEventListener('touchend', function () { setTimeout(function () { paused = false; }, 1500); }, { passive: true });
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) autoplay = false;
+    start();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "BS Home FAQ",
+  "tag": "section",
+  "class": "bs-section-home-faq",
+  "settings": [
+    { "type": "header", "content": "Review" },
+    { "type": "paragraph", "content": "Usa reviews REAIS de clientes, fornecidas pela dona da loja. Não publiques citações inventadas." },
+    { "type": "text", "id": "review_heading", "label": "Heading", "default": "Loved by Our Community" },
+    { "type": "checkbox", "id": "show_stars", "label": "Show 5 gold stars", "default": true },
+    { "type": "textarea", "id": "quote", "label": "Customer quote (single fallback)", "info": "Usado só quando não há blocks Review." },
+    { "type": "text", "id": "author", "label": "Customer name" },
+    { "type": "checkbox", "id": "rev_autoplay", "label": "Reviews: auto scroll", "default": true },
+    { "type": "range", "id": "rev_interval", "label": "Reviews: seconds per review", "min": 3, "max": 10, "step": 1, "default": 5 },
+    { "type": "header", "content": "FAQ" },
+    { "type": "text", "id": "faq_heading", "label": "Heading", "default": "Frequently Asked Questions" },
+    { "type": "paragraph", "content": "A primeira metade dos blocks Question fica na coluna esquerda, a segunda na direita." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F3ECDD" },
+    { "type": "color", "id": "heading_color", "label": "Headings / questions", "default": "#1E3A2F" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2A2A24" },
+    { "type": "color", "id": "accent_color", "label": "Accent (gold)", "default": "#B8892E" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding top", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding bottom", "default": 70 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What makes Botanical Saviour different?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer here.</p>" }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote (review real do cliente)" },
+        { "type": "text", "id": "author", "label": "Name" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Home FAQ",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "What makes Botanical Saviour different?",
+            "answer": "<p>Botanical Saviour takes a scalp first approach to hair care. Rather than focusing only on the strands, our ritual combines hydration, botanical nourishment and scalp massage to care for the foundation of healthy looking hair. Our philosophy is simple: hydrate, nourish and revive consistently.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How long will it take to see results?",
+            "answer": "<p>Hair and scalp journeys are different for everyone, so results and timeframes will vary. Some people notice improvements in how hydrated and manageable their scalp and hair feel quickly, while changes in the appearance of stronger, fuller looking hair require consistent, long term care.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Are your products safe for sensitive scalps?",
+            "answer": "<p>Our formulas contain botanical oils, plant extracts and essential oils. If you have known sensitivities, review the full ingredient list on each product page and perform a patch test before broader use. If irritation or discomfort occurs, discontinue use.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Are your products suitable for all hair types?",
+            "answer": "<p>Our scalp care ritual is designed to complement a wide variety of hair types and textures, including straight, wavy, curly and coily hair, as well as routines involving braids and other protective styles.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Do you use any harsh chemicals?",
+            "answer": "<p>No. Our formulas are built on botanical oils, plant extracts, aloe vera and glycerin, with no added sulphates, parabens or silicones. The full INCI ingredient list is published on every product page.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How often should I use these products?",
+            "answer": "<p>The Scalp Hydrator Mist can be used daily or whenever your scalp needs lightweight hydration. The Hair Growth Serum works best 2 to 3 times a week, and The Scalp Reviver can be used with either product or on its own. Consistency is key.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

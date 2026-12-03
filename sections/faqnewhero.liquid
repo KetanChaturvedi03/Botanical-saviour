@@ -1,0 +1,270 @@
+{%- comment -%}
+  Botanical Saviour | FAQ Hero
+  Mesmo modelo do Story Hero: a imagem é o fundo e define a altura,
+  texto em overlay no lado esquerdo (centrado dentro do bloco).
+  Imagens separadas desktop/mobile. Mobile: texto centrado ao topo.
+  Ficheiro: sections/bs-faq-hero.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-faqhero-{{ section.id }} {
+    position: relative;
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__img--placeholder {
+    aspect-ratio: 21 / 8;
+    background: linear-gradient(135deg, #e9dfc9, #f6f0e2);
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__img--mobile {
+    display: none;
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: {{ section.settings.content_vertical }};
+    z-index: 2;
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__content {
+    max-width: 480px;
+    text-align: {{ section.settings.text_align }};
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 14px;
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(30px, 3.6vw, 48px);
+    line-height: 1.15;
+    margin: 0 0 18px;
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__text {
+    color: {{ section.settings.text_color }};
+    font-size: clamp(14px, 1.15vw, 16px);
+    line-height: 1.7;
+    margin: 0 auto;
+    max-width: 380px;
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__icon {
+    margin-top: 22px;
+  }
+  .bs-faqhero-{{ section.id }} .bs-fh__icon img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    display: inline-block;
+  }
+
+  @media screen and (max-width: 749px) {
+    {%- if section.settings.image_mobile != blank -%}
+    .bs-faqhero-{{ section.id }} .bs-fh__img--desktop { display: none; }
+    .bs-faqhero-{{ section.id }} .bs-fh__img--mobile { display: block; }
+    {%- endif -%}
+
+    .bs-faqhero-{{ section.id }} .bs-fh__inner {
+      align-items: flex-start;
+    }
+    .bs-faqhero-{{ section.id }} .bs-fh__container {
+      padding: {{ section.settings.mobile_top_offset }}px 20px 20px;
+    }
+    .bs-faqhero-{{ section.id }} .bs-fh__content {
+      max-width: 100%;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .bs-faqhero-{{ section.id }} .bs-fh__label {
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+    .bs-faqhero-{{ section.id }} .bs-fh__heading {
+      font-size: clamp(26px, 8vw, 34px);
+      margin-bottom: 10px;
+    }
+    .bs-faqhero-{{ section.id }} .bs-fh__text {
+      font-size: 14px;
+      max-width: 300px;
+    }
+    .bs-faqhero-{{ section.id }} .bs-fh__icon {
+      margin-top: 14px;
+    }
+  }
+</style>
+
+<div class="bs-faqhero-{{ section.id }}">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2800 | image_tag:
+      class: 'bs-fh__img bs-fh__img--desktop',
+      loading: 'eager',
+      widths: '750, 1100, 1500, 1900, 2400, 2800',
+      sizes: '100vw',
+      alt: section.settings.image.alt | default: section.settings.heading | escape
+    }}
+  {%- else -%}
+    <div class="bs-fh__img bs-fh__img--desktop bs-fh__img--placeholder"></div>
+  {%- endif -%}
+
+  {%- if section.settings.image_mobile != blank -%}
+    {{ section.settings.image_mobile | image_url: width: 1500 | image_tag:
+      class: 'bs-fh__img bs-fh__img--mobile',
+      loading: 'eager',
+      widths: '375, 550, 750, 1100, 1500',
+      sizes: '100vw',
+      alt: section.settings.image_mobile.alt | default: section.settings.heading | escape
+    }}
+  {%- endif -%}
+
+  <div class="bs-fh__inner">
+    <div class="bs-fh__container">
+      <div class="bs-fh__content">
+        {%- if section.settings.label != blank -%}
+          <span class="bs-fh__label">{{ section.settings.label }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h1 class="bs-fh__heading">{{ section.settings.heading | newline_to_br }}</h1>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="bs-fh__text">{{ section.settings.text | newline_to_br }}</p>
+        {%- endif -%}
+        {%- if section.settings.icon != blank -%}
+          <div class="bs-fh__icon">
+            {{ section.settings.icon | image_url: width: 88 | image_tag: loading: 'lazy', alt: 'Botanical Saviour' }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS FAQ Hero",
+  "tag": "section",
+  "class": "bs-section-faq-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "BOTANICAL SAVIOUR"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "info": "Cada linha do campo é uma linha no ecrã",
+      "default": "Everything you need to know about our products,\nscalp-care ritual, orders and more."
+    },
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Small icon under text (optional)",
+      "info": "Só aparece se escolheres uma imagem (ex: folha dourada do logo)"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment (desktop)",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image",
+      "info": "Formato largo (ex: 2400x800), com o lado esquerdo limpo para o texto"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Formato mais alto (ex: 750x900). Se ficar vazia, usa a de desktop."
+    },
+    {
+      "type": "select",
+      "id": "content_vertical",
+      "label": "Vertical position of text (desktop)",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "flex-start", "label": "Top" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "mobile_top_offset",
+      "label": "Mobile: text distance from top",
+      "min": 10,
+      "max": 160,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Fallback background",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#2A2A24"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Label accent (gold)",
+      "default": "#B8892E"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS FAQ Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,353 @@
+{%- comment -%}
+  Botanical Saviour | Homepage: "Clean Ingredients. Real Results." (carrossel de ingredientes)
+  Esquerda: heading serif + texto. Direita: carrossel com setas (clique desliza para o lado),
+  cada ingrediente num círculo dourado com imagem, nome em caps e descrição curta.
+  21 ingredientes do documento já pré-carregados como blocks (só falta a imagem de cada um).
+  Auto scroll opcional. Mobile: texto em cima centrado, carrossel com 2.5 itens visíveis.
+  Ficheiro: sections/bs-ingredients-carousel.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-ing-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-ing-{{ section.id }} .bs-ing__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }} !important;
+    font-size: clamp(24px, 2.2vw, 34px);
+    line-height: 1.2;
+    margin: 0 0 16px;
+    white-space: nowrap;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__text,
+  .bs-ing-{{ section.id }} .bs-ing__text p {
+    color: {{ section.settings.text_color }} !important;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ---------- CAROUSEL ---------- */
+  .bs-ing-{{ section.id }} .bs-ing__carousel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__arrow {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(30, 58, 47, 0.2);
+    background: {{ section.settings.arrow_bg }};
+    color: {{ section.settings.heading_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    transition: opacity 0.2s ease;
+    padding: 0;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__arrow:hover {
+    opacity: 0.8;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__track {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    gap: {{ section.settings.gap }}px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 2px;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__track::-webkit-scrollbar {
+    display: none;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__item {
+    flex: 0 0 calc((100% - ({{ section.settings.per_view | minus: 1 }} * {{ section.settings.gap }}px)) / {{ section.settings.per_view }});
+    scroll-snap-align: start;
+    text-align: center;
+    min-width: 0;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__circle {
+    width: 100%;
+    max-width: {{ section.settings.circle_size }}px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 1px solid {{ section.settings.accent_color }};
+    background: {{ section.settings.circle_bg }};
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__circle img {
+    width: {{ section.settings.image_scale }}%;
+    height: {{ section.settings.image_scale }}%;
+    object-fit: contain;
+    display: block;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__circle--cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }} !important;
+    margin: 0 0 6px;
+  }
+  .bs-ing-{{ section.id }} .bs-ing__desc {
+    font-size: 12px;
+    line-height: 1.5;
+    color: {{ section.settings.text_color }} !important;
+    margin: 0 auto;
+    max-width: 120px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .bs-ing-{{ section.id }} .bs-ing__inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      text-align: center;
+    }
+    .bs-ing-{{ section.id }} .bs-ing__text,
+    .bs-ing-{{ section.id }} .bs-ing__text p {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .bs-ing-{{ section.id }} .bs-ing__item {
+      flex-basis: calc((100% - (3 * {{ section.settings.gap }}px)) / 4);
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .bs-ing-{{ section.id }} .bs-ing__inner {
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 16px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+    }
+    .bs-ing-{{ section.id }} .bs-ing__carousel {
+      gap: 8px;
+    }
+    .bs-ing-{{ section.id }} .bs-ing__arrow {
+      flex-basis: 34px;
+      width: 34px;
+      height: 34px;
+      font-size: 14px;
+    }
+    .bs-ing-{{ section.id }} .bs-ing__track {
+      gap: 10px;
+      padding: 4px 0;
+    }
+    .bs-ing-{{ section.id }} .bs-ing__item {
+      flex-basis: calc((100% - 20px) / {{ section.settings.per_view_mobile }});
+    }
+    .bs-ing-{{ section.id }} .bs-ing__circle {
+      max-width: 100%;
+    }
+    .bs-ing-{{ section.id }} .bs-ing__desc {
+      max-width: 100%;
+    }
+    .bs-ing-{{ section.id }} .bs-ing__heading {
+      white-space: normal;
+      font-size: clamp(24px, 7.5vw, 30px);
+    }
+    .bs-ing-{{ section.id }} .bs-ing__name {
+      font-size: 10px;
+    }
+    .bs-ing-{{ section.id }} .bs-ing__desc {
+      font-size: 11px;
+    }
+  }
+</style>
+
+<div
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | handleize }}"
+    style="scroll-margin-top: max(0px, calc(50vh - {{ section.settings.anchor_center }}px));"
+  {% endif %}
+>
+<div class="bs-ing-{{ section.id }}" id="bs-ing-{{ section.id }}">
+  <div class="bs-ing__inner">
+
+    <div class="bs-ing__intro">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bs-ing__heading">{{ section.settings.heading | newline_to_br }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="bs-ing__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="bs-ing__carousel" data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ section.settings.interval | times: 1000 }}">
+      <button type="button" class="bs-ing__arrow" data-prev aria-label="Previous">&#10094;</button>
+      <div class="bs-ing__track" data-track>
+        {%- for block in section.blocks -%}
+          <div class="bs-ing__item" {{ block.shopify_attributes }}>
+            <div class="bs-ing__circle{% if section.settings.image_fit == 'cover' %} bs-ing__circle--cover{% endif %}">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '150, 200, 300, 400', sizes: '140px', alt: block.settings.name | escape }}
+              {%- endif -%}
+            </div>
+            {%- if block.settings.name != blank -%}<p class="bs-ing__name">{{ block.settings.name }}</p>{%- endif -%}
+            {%- if block.settings.desc != blank -%}<p class="bs-ing__desc">{{ block.settings.desc | newline_to_br }}</p>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <button type="button" class="bs-ing__arrow" data-next aria-label="Next">&#10095;</button>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('bs-ing-{{ section.id }}');
+    if (!root) return;
+    var wrap = root.querySelector('.bs-ing__carousel');
+    var track = root.querySelector('[data-track]');
+    var items = track.children;
+    var autoplay = wrap.getAttribute('data-autoplay') === 'true';
+    var interval = parseInt(wrap.getAttribute('data-interval'), 10) || 4000;
+    var timer = null, paused = false;
+
+    function step() {
+      if (items.length < 2) return track.clientWidth;
+      return items[1].offsetLeft - items[0].offsetLeft;
+    }
+    function maxScroll() { return track.scrollWidth - track.clientWidth; }
+    function move(dir) {
+      var s = step() * {{ section.settings.scroll_by }};
+      var target = track.scrollLeft + dir * s;
+      if (dir > 0 && track.scrollLeft >= maxScroll() - 4) target = 0;
+      if (dir < 0 && track.scrollLeft <= 4) target = maxScroll();
+      track.scrollTo({ left: Math.max(0, Math.min(target, maxScroll())), behavior: 'smooth' });
+    }
+    root.querySelector('[data-prev]').addEventListener('click', function () { move(-1); restart(); });
+    root.querySelector('[data-next]').addEventListener('click', function () { move(1); restart(); });
+
+    function start() {
+      if (!autoplay || maxScroll() < 8) return;
+      stop();
+      timer = setInterval(function () { if (!paused) move(1); }, interval);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function restart() { stop(); start(); }
+
+    wrap.addEventListener('mouseenter', function () { paused = true; });
+    wrap.addEventListener('mouseleave', function () { paused = false; });
+    track.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    track.addEventListener('touchend', function () { setTimeout(function () { paused = false; }, 1500); }, { passive: true });
+    window.addEventListener('resize', restart);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) autoplay = false;
+    start();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "BS Ingredients Carousel",
+  "tag": "section",
+  "class": "bs-section-ingredients",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "info": "Cada linha do campo é uma linha no ecrã", "default": "Clean Ingredients.\nReal Results." },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Our formulas are crafted with thoughtfully selected ingredients your scalp and hair will love.<br>Free from what it doesn't.</p>"
+    },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Para links tipo /#ingredients", "default": "ingredients" },
+    { "type": "range", "id": "anchor_center", "label": "Anchor: centering offset", "info": "Metade da altura da section. Sobe se a section parar demasiado abaixo do centro, desce se parar acima.", "min": 100, "max": 500, "step": 20, "unit": "px", "default": 280 },
+    { "type": "header", "content": "Carousel" },
+    { "type": "range", "id": "per_view", "label": "Items per view (desktop)", "min": 3, "max": 8, "step": 1, "default": 6 },
+    { "type": "range", "id": "per_view_mobile", "label": "Items per view (mobile)", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "range", "id": "scroll_by", "label": "Items per click", "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "type": "range", "id": "gap", "label": "Gap between items", "min": 8, "max": 40, "step": 4, "unit": "px", "default": 20 },
+    { "type": "checkbox", "id": "autoplay", "label": "Auto scroll", "default": false },
+    { "type": "range", "id": "interval", "label": "Seconds between auto scrolls", "min": 2, "max": 10, "step": 1, "default": 4 },
+    { "type": "header", "content": "Circles" },
+    { "type": "range", "id": "circle_size", "label": "Circle size (desktop)", "min": 80, "max": 180, "step": 10, "unit": "px", "default": 130 },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "contain", "label": "Contain (PNG sem fundo, ingrediente ao centro)" },
+        { "value": "cover", "label": "Cover (foto preenche o círculo)" }
+      ],
+      "default": "contain"
+    },
+    { "type": "range", "id": "image_scale", "label": "Image size inside circle (contain)", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 70 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F3ECDD" },
+    { "type": "color", "id": "circle_bg", "label": "Circle background", "default": "#F7F2E7" },
+    { "type": "color", "id": "arrow_bg", "label": "Arrow background", "default": "#F7F2E7" },
+    { "type": "color", "id": "heading_color", "label": "Heading / names", "default": "#1E3A2F" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2A2A24" },
+    { "type": "color", "id": "accent_color", "label": "Circle border (gold)", "default": "#C9A96A" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding top", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding bottom", "default": 60 }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "PNG sem fundo do ingrediente" },
+        { "type": "text", "id": "name", "label": "Name", "default": "ROSEMARY" },
+        { "type": "textarea", "id": "desc", "label": "Short description", "default": "Refreshes &\ninvigorates scalp" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Ingredients Carousel",
+      "blocks": [
+        { "type": "ingredient", "settings": { "name": "ROSEMARY", "desc": "Refreshes &\ninvigorates scalp" } },
+        { "type": "ingredient", "settings": { "name": "AMLA", "desc": "Strengthens &\nconditions" } },
+        { "type": "ingredient", "settings": { "name": "BHRINGRAJ", "desc": "Nourishes &\nconditions" } },
+        { "type": "ingredient", "settings": { "name": "ALOE VERA", "desc": "Hydrates &\nsoothes" } },
+        { "type": "ingredient", "settings": { "name": "BLACK SEED OIL", "desc": "Nourishes &\nprotects" } },
+        { "type": "ingredient", "settings": { "name": "BATANA OIL", "desc": "Nourishes &\nsoftens" } },
+        { "type": "ingredient", "settings": { "name": "FENUGREEK", "desc": "Strengthens &\nconditions" } },
+        { "type": "ingredient", "settings": { "name": "PEPPERMINT", "desc": "Cools &\ninvigorates" } },
+        { "type": "ingredient", "settings": { "name": "CASTOR OIL", "desc": "Moisturises &\nconditions" } },
+        { "type": "ingredient", "settings": { "name": "PUMPKIN SEED OIL", "desc": "Nourishes &\nconditions" } },
+        { "type": "ingredient", "settings": { "name": "BRAHMI", "desc": "Nourishes &\nconditions" } },
+        { "type": "ingredient", "settings": { "name": "ARGAN OIL", "desc": "Softens &\nsmooths" } },
+        { "type": "ingredient", "settings": { "name": "COCONUT OIL", "desc": "Strengthens &\nconditions" } },
+        { "type": "ingredient", "settings": { "name": "SWEET ALMOND OIL", "desc": "Moisturises &\nsoftens" } },
+        { "type": "ingredient", "settings": { "name": "GINGER", "desc": "Warms &\ninvigorates" } },
+        { "type": "ingredient", "settings": { "name": "LAVENDER", "desc": "Soothes &\nrefreshes" } },
+        { "type": "ingredient", "settings": { "name": "TEA TREE OIL", "desc": "Cleanses &\nrefreshes" } },
+        { "type": "ingredient", "settings": { "name": "ROSE GERANIUM", "desc": "Conditions &\nrefreshes" } },
+        { "type": "ingredient", "settings": { "name": "CLOVE OIL", "desc": "Warms &\ninvigorates" } },
+        { "type": "ingredient", "settings": { "name": "VITAMIN E", "desc": "Conditions &\nprotects" } },
+        { "type": "ingredient", "settings": { "name": "GLYCERIN", "desc": "Attracts &\nretains moisture" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

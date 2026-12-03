@@ -1,0 +1,454 @@
+{%- comment -%}
+  Botanical Saviour | Homepage: "Shop Our Products" (carrossel com auto scroll)
+  Heading + subheading centrados, cards de produto (imagem, badge, título caps,
+  descrição curta, tamanho, preço, botão SHOP NOW 12px).
+  Fonte: blocks "Product" (escolhes cada produto) ou, sem blocks, uma coleção.
+  Auto scroll: carrossel com scroll-snap, avança sozinho a cada X segundos,
+  pausa ao passar o rato/tocar, volta ao início no fim. Setas e dots opcionais.
+  Badges: tag "badge:New". Descrição: metafield custom.card_text ou texto do block.
+  Tamanho: metafield custom.size ou mapa handle:tamanho.
+  Ficheiro: sections/bs-featured-products.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-fp-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-fp-{{ section.id }} .bs-fp__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    text-align: center;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 12px;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.2;
+    margin: 0 0 8px;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__sub {
+    color: {{ section.settings.text_color }};
+    font-size: 14px;
+    margin: 0 0 36px;
+  }
+
+  /* ---------- TRACK ---------- */
+  .bs-fp-{{ section.id }} .bs-fp__wrap {
+    position: relative;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__track {
+    display: flex;
+    gap: {{ section.settings.gap }}px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__track::-webkit-scrollbar {
+    display: none;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__slide {
+    flex: 0 0 calc((100% - ({{ section.settings.per_view | minus: 1 }} * {{ section.settings.gap }}px)) / {{ section.settings.per_view }});
+    scroll-snap-align: start;
+  }
+
+  /* ---------- CARD ---------- */
+  .bs-fp-{{ section.id }} .bs-fp__card {
+    background: {{ section.settings.card_bg }};
+    border: 1px solid rgba(30, 58, 47, 0.12);
+    border-radius: 12px;
+    padding: 12px 20px 22px;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(30, 58, 47, 0.05);
+    margin-bottom: 18px;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__card:hover .bs-fp__media img {
+    transform: scale(1.03);
+  }
+  .bs-fp-{{ section.id }} .bs-fp__badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: {{ section.settings.badge_bg }};
+    color: {{ section.settings.badge_text }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__title {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }};
+    text-decoration: none;
+    margin: 0 0 10px;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__text {
+    color: {{ section.settings.text_color }};
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 8px;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__size {
+    color: {{ section.settings.text_color }};
+    font-size: 12px;
+    opacity: 0.8;
+    margin: 0 0 14px;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__price {
+    color: {{ section.settings.heading_color }};
+    font-weight: 600;
+    font-size: 16px;
+    margin: auto 0 16px;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__compare {
+    color: {{ section.settings.text_color }};
+    opacity: 0.6;
+    text-decoration: line-through;
+    font-size: 13px;
+    font-weight: 400;
+    margin-right: 8px;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__btn {
+    display: inline-block;
+    background: {{ section.settings.button_bg }};
+    color: {{ section.settings.button_text }};
+    border-radius: 12px;
+    padding: 12px 40px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__btn:hover {
+    opacity: 0.88;
+  }
+
+  /* ---------- ARROWS + DOTS ---------- */
+  .bs-fp-{{ section.id }} .bs-fp__arrow {
+    position: absolute;
+    top: 40%;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(30, 58, 47, 0.25);
+    background: {{ section.settings.card_bg }};
+    color: {{ section.settings.heading_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__arrow--prev { left: -20px; }
+  .bs-fp-{{ section.id }} .bs-fp__arrow--next { right: -20px; }
+  .bs-fp-{{ section.id }} .bs-fp__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(30, 58, 47, 0.2);
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .bs-fp-{{ section.id }} .bs-fp__dot.is-active {
+    background: {{ section.settings.accent_color }};
+  }
+  .bs-fp-{{ section.id }} .bs-fp__wrap.is-static .bs-fp__arrow,
+  .bs-fp-{{ section.id }} .bs-fp__wrap.is-static + .bs-fp__dots {
+    display: none;
+  }
+
+  @media screen and (max-width: 989px) {
+    .bs-fp-{{ section.id }} .bs-fp__slide {
+      flex-basis: calc((100% - {{ section.settings.gap }}px) / 2);
+    }
+    .bs-fp-{{ section.id }} .bs-fp__arrow--prev { left: 4px; }
+    .bs-fp-{{ section.id }} .bs-fp__arrow--next { right: 4px; }
+  }
+  @media screen and (max-width: 749px) {
+    .bs-fp-{{ section.id }} .bs-fp__inner {
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 16px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+    }
+    .bs-fp-{{ section.id }} .bs-fp__sub {
+      margin-bottom: 26px;
+    }
+    .bs-fp-{{ section.id }} .bs-fp__slide {
+      flex-basis: {{ section.settings.mobile_width }}%;
+    }
+    .bs-fp-{{ section.id }} .bs-fp__card {
+      padding: 10px 14px 18px;
+    }
+    .bs-fp-{{ section.id }} .bs-fp__arrow {
+      display: none;
+    }
+  }
+</style>
+
+{%- comment -%} Lista de produtos: blocks ou coleção {%- endcomment -%}
+{%- assign product_list = '' -%}
+{%- if section.blocks.size > 0 -%}
+  {%- assign source = 'blocks' -%}
+{%- elsif section.settings.collection != blank -%}
+  {%- assign source = 'collection' -%}
+{%- else -%}
+  {%- assign source = 'none' -%}
+{%- endif -%}
+
+<div class="bs-fp-{{ section.id }}" id="bs-fp-{{ section.id }}">
+  <div class="bs-fp__inner">
+
+    {%- if section.settings.label != blank -%}
+      <span class="bs-fp__label">{{ section.settings.label }}</span>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="bs-fp__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.sub != blank -%}
+      <p class="bs-fp__sub">{{ section.settings.sub }}</p>
+    {%- endif -%}
+
+    <div class="bs-fp__wrap" data-carousel data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ section.settings.interval | times: 1000 }}">
+      {%- if section.settings.show_arrows -%}
+        <button type="button" class="bs-fp__arrow bs-fp__arrow--prev" data-prev aria-label="Previous">&larr;</button>
+        <button type="button" class="bs-fp__arrow bs-fp__arrow--next" data-next aria-label="Next">&rarr;</button>
+      {%- endif -%}
+
+      <div class="bs-fp__track" data-track>
+        {%- if source == 'blocks' -%}
+          {%- for block in section.blocks -%}
+            {%- assign p = block.settings.product -%}
+            {%- if p != blank -%}
+              {%- assign custom_text = block.settings.text -%}
+              {%- assign custom_badge = block.settings.badge -%}
+              {%- assign attrs = block.shopify_attributes -%}
+              {%- render 'bs-fp-card', p: p, custom_text: custom_text, custom_badge: custom_badge, attrs: attrs, s: section.settings -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif source == 'collection' -%}
+          {%- for p in section.settings.collection.products limit: section.settings.limit -%}
+            {%- render 'bs-fp-card', p: p, custom_text: '', custom_badge: '', attrs: '', s: section.settings -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..3) -%}
+            <div class="bs-fp__slide"><div class="bs-fp__card"><div class="bs-fp__media"></div><span class="bs-fp__title">Product {{ i }}</span><p class="bs-fp__text">Adiciona blocks "Product" ou escolhe uma coleção.</p><p class="bs-fp__price">$0.00</p><span class="bs-fp__btn">{{ section.settings.button_label }}</span></div></div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if section.settings.show_dots -%}
+      <div class="bs-fp__dots" data-dots></div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('bs-fp-{{ section.id }}');
+    if (!root) return;
+    var wrap = root.querySelector('[data-carousel]');
+    var track = root.querySelector('[data-track]');
+    var slides = Array.prototype.slice.call(track.children);
+    var dotsWrap = root.querySelector('[data-dots]');
+    var autoplay = wrap.getAttribute('data-autoplay') === 'true';
+    var interval = parseInt(wrap.getAttribute('data-interval'), 10) || 4000;
+    var timer = null;
+    var paused = false;
+
+    function slideStep() {
+      if (slides.length < 2) return 0;
+      return slides[1].offsetLeft - slides[0].offsetLeft;
+    }
+    function maxScroll() { return track.scrollWidth - track.clientWidth; }
+    function isStatic() { return maxScroll() < 8; }
+    function currentIndex() {
+      var step = slideStep();
+      if (!step) return 0;
+      return Math.round(track.scrollLeft / step);
+    }
+    function goTo(i) {
+      var step = slideStep();
+      var target = Math.min(i * step, maxScroll());
+      track.scrollTo({ left: target, behavior: 'smooth' });
+    }
+    function next() {
+      if (track.scrollLeft >= maxScroll() - 4) { goTo(0); return; }
+      goTo(currentIndex() + 1);
+    }
+    function prev() { goTo(Math.max(currentIndex() - 1, 0)); }
+
+    function buildDots() {
+      if (!dotsWrap) return;
+      dotsWrap.innerHTML = '';
+      if (isStatic()) return;
+      var step = slideStep();
+      var count = step ? Math.ceil(maxScroll() / step) + 1 : slides.length;
+      for (var i = 0; i < count; i++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bs-fp__dot' + (i === 0 ? ' is-active' : '');
+        b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        (function (idx) { b.addEventListener('click', function () { goTo(idx); restart(); }); })(i);
+        dotsWrap.appendChild(b);
+      }
+    }
+    function updateDots() {
+      if (!dotsWrap) return;
+      var dots = dotsWrap.children;
+      var idx = currentIndex();
+      if (track.scrollLeft >= maxScroll() - 4) idx = dots.length - 1;
+      for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('is-active', i === idx);
+    }
+    function refresh() {
+      wrap.classList.toggle('is-static', isStatic());
+      buildDots();
+      updateDots();
+    }
+    function start() {
+      if (!autoplay || isStatic()) return;
+      stop();
+      timer = setInterval(function () { if (!paused) next(); }, interval);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function restart() { stop(); start(); }
+
+    var prevBtn = root.querySelector('[data-prev]');
+    var nextBtn = root.querySelector('[data-next]');
+    if (prevBtn) prevBtn.addEventListener('click', function () { prev(); restart(); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { next(); restart(); });
+
+    wrap.addEventListener('mouseenter', function () { paused = true; });
+    wrap.addEventListener('mouseleave', function () { paused = false; });
+    track.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    track.addEventListener('touchend', function () { setTimeout(function () { paused = false; }, 1500); }, { passive: true });
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(updateDots); }, { passive: true });
+    window.addEventListener('resize', function () { refresh(); restart(); });
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) autoplay = false;
+
+    refresh();
+    start();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "BS Featured Products",
+  "tag": "section",
+  "class": "bs-section-featured-products",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label (optional)" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop Our Products" },
+    { "type": "text", "id": "sub", "label": "Subheading", "default": "Botanical care for every step of your journey." },
+    { "type": "header", "content": "Source" },
+    { "type": "paragraph", "content": "Adiciona blocks \"Product\" para escolher os produtos e a ordem. Sem blocks, usa a coleção abaixo." },
+    { "type": "collection", "id": "collection", "label": "Collection (fallback)" },
+    { "type": "range", "id": "limit", "label": "Max products from collection", "min": 3, "max": 12, "step": 1, "default": 6 },
+    { "type": "header", "content": "Carousel" },
+    { "type": "checkbox", "id": "autoplay", "label": "Auto scroll", "default": true },
+    { "type": "range", "id": "interval", "label": "Seconds per slide", "min": 2, "max": 10, "step": 1, "default": 4 },
+    { "type": "range", "id": "per_view", "label": "Cards per view (desktop)", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "range", "id": "mobile_width", "label": "Card width (mobile)", "min": 60, "max": 100, "step": 5, "unit": "%", "default": 80 },
+    { "type": "range", "id": "gap", "label": "Gap between cards", "min": 8, "max": 40, "step": 4, "unit": "px", "default": 24 },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows (desktop)", "default": true },
+    { "type": "checkbox", "id": "show_dots", "label": "Show dots", "default": true },
+    { "type": "header", "content": "Cards" },
+    { "type": "checkbox", "id": "show_description", "label": "Show short description (when no card_text metafield / block text)", "default": true },
+    {
+      "type": "textarea",
+      "id": "size_map",
+      "label": "Sizes by product handle",
+      "info": "handle: tamanho, separados por |. Usado quando o produto não tem o metafield custom.size.",
+      "default": "hair-growth-serum: 50ml / 1.7 fl oz | scalp-hydrator-mist: 100ml / 3.4 fl oz"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "SHOP NOW" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F7F2E7" },
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#F3ECDD" },
+    { "type": "color", "id": "heading_color", "label": "Headings / titles", "default": "#1E3A2F" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2A2A24" },
+    { "type": "color", "id": "accent_color", "label": "Accent (gold)", "default": "#B8892E" },
+    { "type": "color", "id": "badge_bg", "label": "Badge background", "default": "#FFFDF8" },
+    { "type": "color", "id": "badge_text", "label": "Badge text", "default": "#1E3A2F" },
+    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#1E3A2F" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#EFE9DA" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding top", "default": 70 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding bottom", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 12,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "badge", "label": "Badge (optional)", "info": "Ex: NEW. Se vazio, usa a tag badge: do produto" },
+        { "type": "textarea", "id": "text", "label": "Short text (optional)", "info": "Substitui a descrição do produto no card" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Featured Products",
+      "blocks": [
+        { "type": "product", "settings": { "text": "Nourishes the scalp, stimulates follicles and supports healthy hair growth." } },
+        { "type": "product", "settings": { "text": "Hydrates, soothes and rebalances the scalp for a healthy, nourished foundation." } },
+        { "type": "product", "settings": { "badge": "NEW", "text": "A revitalising scalp massager that stimulates circulation and supports healthy hair growth." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

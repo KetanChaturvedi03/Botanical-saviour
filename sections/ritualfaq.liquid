@@ -1,0 +1,469 @@
+{%- comment -%}
+  Botanical Saviour | FAQ: "The Botanical Saviour Ritual" (banda verde)
+  Esquerda: label, heading, texto e os 3 produtos com setas (blocks "Step").
+  Direita: accordion de perguntas (blocks "Question", com subtítulo dourado opcional).
+  Mobile: empilhado e centrado. Ficheiro: sections/bs-ritual-faq.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-rfaq-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 14px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.15;
+    margin: 0 0 14px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__text {
+    color: {{ section.settings.text_color }};
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 36px;
+    max-width: 300px;
+  }
+
+  /* ---------- STEPS ---------- */
+  .bs-rfaq-{{ section.id }} .bs-rfaq__steps {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__step {
+    flex: 1 1 0;
+    text-align: center;
+    min-width: 0;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__step-img {
+    height: 150px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__step-img img {
+    max-height: 150px;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__step-img--placeholder {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    width: 80px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__arrow {
+    color: {{ section.settings.text_color }};
+    font-size: 20px;
+    line-height: 1;
+    padding-bottom: 84px;
+    flex: 0 0 auto;
+    opacity: 0.9;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__step-num {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: {{ section.settings.text_color }};
+    margin: 0 0 4px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__step-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 4px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__step-sub {
+    font-size: 11px;
+    color: {{ section.settings.text_color }};
+    opacity: 0.85;
+    margin: 0;
+  }
+
+  /* ---------- ACCORDION ---------- */
+  .bs-rfaq-{{ section.id }} .bs-rfaq__item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 4px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__q {
+    font-family: var(--font-heading-family, serif);
+    font-size: 18px;
+    line-height: 1.4;
+    color: {{ section.settings.heading_color }};
+    display: block;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__q-sub {
+    display: block;
+    font-size: 14px;
+    color: {{ section.settings.accent_color }};
+    margin-top: 6px;
+    font-family: inherit;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__plus {
+    position: relative;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__plus::before,
+  .bs-rfaq-{{ section.id }} .bs-rfaq__plus::after {
+    content: "";
+    position: absolute;
+    background: {{ section.settings.accent_color }};
+    transition: transform 0.25s ease;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__plus::before {
+    left: 0; top: 7px; width: 16px; height: 2px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__plus::after {
+    left: 7px; top: 0; width: 2px; height: 16px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__item[open] .bs-rfaq__plus::after {
+    transform: rotate(90deg);
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__answer {
+    padding: 0 4px 22px;
+    color: {{ section.settings.text_color }};
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 600px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__answer p {
+    margin: 0 0 12px;
+  }
+  .bs-rfaq-{{ section.id }} .bs-rfaq__answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media screen and (max-width: 899px) {
+    .bs-rfaq-{{ section.id }} .bs-rfaq__inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 20px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+      text-align: center;
+    }
+    .bs-rfaq-{{ section.id }} .bs-rfaq__text {
+      max-width: 100%;
+      margin-bottom: 28px;
+    }
+    .bs-rfaq-{{ section.id }} .bs-rfaq__steps {
+      justify-content: center;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .bs-rfaq-{{ section.id }} .bs-rfaq__step-img,
+    .bs-rfaq-{{ section.id }} .bs-rfaq__step-img img {
+      height: 120px;
+      max-height: 120px;
+    }
+    .bs-rfaq-{{ section.id }} .bs-rfaq__arrow {
+      padding-bottom: 70px;
+      font-size: 16px;
+    }
+    .bs-rfaq-{{ section.id }} .bs-rfaq__item summary {
+      text-align: left;
+      padding: 16px 2px;
+    }
+    .bs-rfaq-{{ section.id }} .bs-rfaq__q {
+      font-size: 16px;
+    }
+    .bs-rfaq-{{ section.id }} .bs-rfaq__answer {
+      text-align: left;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<div class="bs-rfaq-{{ section.id }}">
+  <div class="bs-rfaq__inner">
+
+    <div class="bs-rfaq__left">
+      {%- if section.settings.label != blank -%}
+        <span class="bs-rfaq__label">{{ section.settings.label }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bs-rfaq__heading">{{ section.settings.heading | newline_to_br }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="bs-rfaq__text">{{ section.settings.text | newline_to_br }}</p>
+      {%- endif -%}
+
+      {%- assign steps = section.blocks | where: 'type', 'step' -%}
+      {%- if steps.size > 0 -%}
+        <div class="bs-rfaq__steps">
+          {%- for block in steps -%}
+            {%- unless forloop.first -%}
+              <span class="bs-rfaq__arrow" aria-hidden="true">&rarr;</span>
+            {%- endunless -%}
+            <div class="bs-rfaq__step" {{ block.shopify_attributes }}>
+              <div class="bs-rfaq__step-img{% if block.settings.image == blank %} bs-rfaq__step-img--placeholder{% endif %}">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 400 | image_tag:
+                    loading: 'lazy',
+                    widths: '200, 300, 400',
+                    sizes: '150px',
+                    alt: block.settings.subtitle | default: block.settings.title | escape
+                  }}
+                {%- endif -%}
+              </div>
+              {%- if block.settings.number != blank -%}
+                <p class="bs-rfaq__step-num">{{ block.settings.number }}</p>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <p class="bs-rfaq__step-title">{{ block.settings.title }}</p>
+              {%- endif -%}
+              {%- if block.settings.subtitle != blank -%}
+                <p class="bs-rfaq__step-sub">{{ block.settings.subtitle }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="bs-rfaq__right">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'question' -%}
+          <details class="bs-rfaq__item" {{ block.shopify_attributes }}>
+            <summary>
+              <span>
+                <span class="bs-rfaq__q">{{ block.settings.question }}</span>
+                {%- if block.settings.subtitle != blank -%}
+                  <span class="bs-rfaq__q-sub">{{ block.settings.subtitle }}</span>
+                {%- endif -%}
+              </span>
+              <span class="bs-rfaq__plus" aria-hidden="true"></span>
+            </summary>
+            <div class="bs-rfaq__answer">{{ block.settings.answer }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS Ritual FAQ",
+  "tag": "section",
+  "class": "bs-section-ritual-faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "SCALP CARE, SIMPLIFIED"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Cada linha do campo é uma linha no ecrã",
+      "default": "The Botanical\nSaviour Ritual"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Your step-by-step guide to\nhealthy-looking hair from the root."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#E4DCC8"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (gold)",
+      "default": "#D3A94C"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 70
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step (product)",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product image (PNG sem fundo, ideal)"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title",
+          "default": "HYDRATE"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Product name",
+          "default": "Scalp Hydrator Mist"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What order should I use the products in?"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Gold subtitle (optional)",
+          "info": "Ex: Hydrate → Nourish → Revive"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Start with the Scalp Hydrator Mist, follow with the Hair Growth Serum and finish with The Scalp Reviver.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Ritual FAQ",
+      "blocks": [
+        { "type": "step", "settings": { "number": "01", "title": "HYDRATE", "subtitle": "Scalp Hydrator Mist" } },
+        { "type": "step", "settings": { "number": "02", "title": "NOURISH", "subtitle": "Hair Growth Serum" } },
+        { "type": "step", "settings": { "number": "03", "title": "REVIVE", "subtitle": "The Scalp Reviver" } },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What order should I use the products in?",
+            "subtitle": "Hydrate → Nourish → Revive",
+            "answer": "<p>Begin with the Scalp Hydrator Mist to refresh and replenish the scalp. Follow with the Hair Growth Serum, applied directly to the scalp section by section. Finish with The Scalp Reviver, gently massaging to distribute your treatment and invigorate the scalp.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Do I need to use all three products together?",
+            "answer": "<p>No. Each product works beautifully on its own, but they were created to complement one another. The mist delivers lightweight hydration, the serum seals in nourishment and The Scalp Reviver helps distribute both while turning application into a relaxing scalp massage. Used together, they form the complete Botanical Saviour Ritual.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How do I use The Scalp Reviver?",
+            "answer": "<p>Glide The Scalp Reviver gently across the scalp using slow, controlled movements. Massage section by section for several minutes, avoiding excessive pressure or scratching. Use it on its own for a relaxing dry scalp massage, after applying the Scalp Hydrator Mist, or alongside your Hair Growth Serum to help distribute the treatment throughout the scalp.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How much Hair Growth Serum should I use?",
+            "answer": "<p>A small amount goes a long way. Part the hair into sections and apply a few drops directly to the scalp, concentrating on the areas that need extra care. Gently massage using your fingertips or The Scalp Reviver, working the serum throughout the scalp. Use 2 to 3 times a week for best results.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Should I apply the products to wet or dry hair?",
+            "answer": "<p>Both the Scalp Hydrator Mist and the Hair Growth Serum can be applied to dry or slightly damp hair, as they are applied directly to the scalp rather than the lengths. The mist is ideal for a quick refresh between wash days or on protective styles, while the serum works beautifully as a pre-wash treatment on dry hair.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How long should I leave the serum in?",
+            "answer": "<p>There is no strict rule. As an indulgent pre-wash treatment, allow the botanical blend time to absorb before cleansing as part of your usual hair-care routine. You can also apply it to the scalp and leave it in, adjusting the amount and frequency to your hair and scalp's needs. Consistency matters more than timing.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

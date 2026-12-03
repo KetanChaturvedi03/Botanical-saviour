@@ -1,0 +1,131 @@
+{%- comment -%}
+  Botanical Saviour | The Ritual: intro centrada
+  Label, heading, texto e linha de tagline com separadores ✦ dourados.
+  Ficheiro: sections/bs-ritual-intro.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-rintro-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    text-align: center;
+  }
+  .bs-rintro-{{ section.id }} .bs-ri__inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+  }
+  .bs-rintro-{{ section.id }} .bs-ri__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 14px;
+  }
+  .bs-rintro-{{ section.id }} .bs-ri__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(26px, 3vw, 40px);
+    line-height: 1.2;
+    margin: 0 0 16px;
+  }
+  .bs-rintro-{{ section.id }} .bs-ri__text {
+    color: {{ section.settings.text_color }};
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 auto 26px;
+    max-width: 640px;
+  }
+  .bs-rintro-{{ section.id }} .bs-ri__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+  }
+  .bs-rintro-{{ section.id }} .bs-ri__tag + .bs-ri__tag::before {
+    content: "\2726";
+    margin-right: 14px;
+    font-size: 11px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .bs-rintro-{{ section.id }} .bs-ri__inner {
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 20px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+    }
+    .bs-rintro-{{ section.id }} .bs-ri__text {
+      font-size: 14px;
+    }
+    .bs-rintro-{{ section.id }} .bs-ri__tags {
+      flex-direction: column;
+      gap: 10px;
+      font-size: 11px;
+    }
+    .bs-rintro-{{ section.id }} .bs-ri__tag + .bs-ri__tag::before {
+      display: none;
+    }
+  }
+</style>
+
+<div class="bs-rintro-{{ section.id }}">
+  <div class="bs-ri__inner">
+    {%- if section.settings.label != blank -%}
+      <span class="bs-ri__label">{{ section.settings.label }}</span>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="bs-ri__heading">{{ section.settings.heading | newline_to_br }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="bs-ri__text">{{ section.settings.text }}</p>
+    {%- endif -%}
+    {%- if section.settings.tags != blank -%}
+      <div class="bs-ri__tags">
+        {%- assign tags = section.settings.tags | split: '|' -%}
+        {%- for tag in tags -%}
+          <span class="bs-ri__tag">{{ tag | strip }}</span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS Ritual Intro",
+  "tag": "section",
+  "class": "bs-section-ritual-intro",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "INTRODUCING THE RITUAL" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Healthy-Looking Hair Begins at the Root." },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Your scalp deserves the same intention and care as the rest of your beauty routine. The Botanical Saviour Ritual brings together hydration, nourishment and scalp massage to create a simple routine you can return to consistently."
+    },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "Tagline items",
+      "info": "Separa com | (ex: 3 STEPS | ONE INTENTIONAL RITUAL | CREATED FOR YOUR CROWN)",
+      "default": "3 STEPS | ONE INTENTIONAL RITUAL | CREATED FOR YOUR CROWN"
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F7F2E7" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1E3A2F" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2A2A24" },
+    { "type": "color", "id": "accent_color", "label": "Accent (gold)", "default": "#B8892E" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding top", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 10, "unit": "px", "label": "Padding bottom", "default": 60 }
+  ],
+  "presets": [ { "name": "BS Ritual Intro" } ]
+}
+{% endschema %}

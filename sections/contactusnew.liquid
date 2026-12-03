@@ -1,0 +1,465 @@
+{%- comment -%}
+  Botanical Saviour | Contact Us
+  Split: info da marca à esquerda, formulário à direita ({% form 'contact' %} nativo).
+  Mobile: empilhado e centrado. Botões com border radius 12px.
+  Ficheiro: sections/bs-contact.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-contact-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-contact-{{ section.id }} .bs-ct__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 14px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__rule {
+    width: 44px;
+    height: 2px;
+    background: {{ section.settings.accent_color }};
+    border: 0;
+    margin: 0 0 22px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__text {
+    color: {{ section.settings.text_color }};
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 28px;
+    max-width: 380px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__detail .material-symbols-outlined {
+    color: {{ section.settings.accent_color }};
+    font-size: 22px;
+    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+    margin-top: 2px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__detail-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 4px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__detail-text,
+  .bs-contact-{{ section.id }} .bs-ct__detail-text a {
+    font-size: 14px;
+    line-height: 1.6;
+    color: {{ section.settings.text_color }};
+    margin: 0;
+    text-decoration: none;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__detail-text a:hover {
+    color: {{ section.settings.accent_color }};
+  }
+
+  .bs-contact-{{ section.id }} .bs-ct__form-card {
+    background: {{ section.settings.card_bg }};
+    border: 1px solid rgba(30, 58, 47, 0.12);
+    border-radius: 12px;
+    padding: 36px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__field {
+    margin-bottom: 14px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }};
+    margin-bottom: 6px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__input,
+  .bs-contact-{{ section.id }} .bs-ct__textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFDF8;
+    border: 1px solid rgba(30, 58, 47, 0.25);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    color: {{ section.settings.text_color }};
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__input:focus,
+  .bs-contact-{{ section.id }} .bs-ct__textarea:focus {
+    outline: none;
+    border-color: {{ section.settings.button_bg }};
+  }
+  .bs-contact-{{ section.id }} .bs-ct__input::placeholder,
+  .bs-contact-{{ section.id }} .bs-ct__textarea::placeholder {
+    color: rgba(42, 42, 36, 0.45);
+  }
+  .bs-contact-{{ section.id }} .bs-ct__button {
+    display: inline-block;
+    background: {{ section.settings.button_bg }};
+    color: {{ section.settings.button_text_color }};
+    border: 0;
+    border-radius: 12px;
+    padding: 16px 32px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    margin-top: 6px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__button:hover {
+    opacity: 0.88;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__message {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+    color: {{ section.settings.heading_color }};
+  }
+  .bs-contact-{{ section.id }} .bs-ct__message svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .bs-contact-{{ section.id }} .bs-ct__message--error {
+    color: #8a2f2f;
+  }
+
+  @media screen and (max-width: 899px) {
+    .bs-contact-{{ section.id }} .bs-ct__inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 20px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+      text-align: center;
+    }
+    .bs-contact-{{ section.id }} .bs-ct__rule {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .bs-contact-{{ section.id }} .bs-ct__text {
+      max-width: 100%;
+    }
+    .bs-contact-{{ section.id }} .bs-ct__detail {
+      justify-content: center;
+      text-align: left;
+    }
+    .bs-contact-{{ section.id }} .bs-ct__form-card {
+      padding: 26px 20px;
+      text-align: left;
+    }
+    .bs-contact-{{ section.id }} .bs-ct__row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .bs-contact-{{ section.id }} .bs-ct__button {
+      width: 100%;
+    }
+  }
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..400,0..1,0&display=swap">
+
+<div class="bs-contact-{{ section.id }}">
+  <div class="bs-ct__inner">
+
+    <div class="bs-ct__info">
+      {%- if section.settings.label != blank -%}
+        <span class="bs-ct__label">{{ section.settings.label }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h1 class="bs-ct__heading">{{ section.settings.heading | newline_to_br }}</h1>
+      {%- endif -%}
+      <hr class="bs-ct__rule">
+      {%- if section.settings.text != blank -%}
+        <p class="bs-ct__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.email != blank -%}
+        <div class="bs-ct__detail">
+          <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+          <div>
+            <p class="bs-ct__detail-title">Email</p>
+            <p class="bs-ct__detail-text"><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.response_time != blank -%}
+        <div class="bs-ct__detail">
+          <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+          <div>
+            <p class="bs-ct__detail-title">Response time</p>
+            <p class="bs-ct__detail-text">{{ section.settings.response_time }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.orders_note != blank -%}
+        <div class="bs-ct__detail">
+          <span class="material-symbols-outlined" aria-hidden="true">package_2</span>
+          <div>
+            <p class="bs-ct__detail-title">Order enquiries</p>
+            <p class="bs-ct__detail-text">{{ section.settings.orders_note }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="bs-ct__form-card">
+      {%- form 'contact' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="bs-ct__message">
+            {% render 'icon-success' %}
+            {{ section.settings.success_message }}
+          </p>
+        {%- elsif form.errors -%}
+          <p class="bs-ct__message bs-ct__message--error">
+            {% render 'icon-error' %}
+            {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+          </p>
+        {%- endif -%}
+
+        <div class="bs-ct__row">
+          <div class="bs-ct__field">
+            <label for="ContactName-{{ section.id }}">Name</label>
+            <input
+              class="bs-ct__input"
+              autocomplete="name"
+              type="text"
+              id="ContactName-{{ section.id }}"
+              name="contact[name]"
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              placeholder="Your name"
+            >
+          </div>
+          <div class="bs-ct__field">
+            <label for="ContactEmail-{{ section.id }}">Email</label>
+            <input
+              class="bs-ct__input"
+              autocomplete="email"
+              type="email"
+              id="ContactEmail-{{ section.id }}"
+              name="contact[email]"
+              spellcheck="false"
+              autocapitalize="off"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              aria-required="true"
+              required
+              placeholder="your@email.com"
+            >
+          </div>
+        </div>
+
+        {%- if section.settings.show_order_field -%}
+          <div class="bs-ct__field">
+            <label for="ContactOrder-{{ section.id }}">Order number (optional)</label>
+            <input
+              class="bs-ct__input"
+              type="text"
+              id="ContactOrder-{{ section.id }}"
+              name="contact[Order number]"
+              placeholder="#1234"
+            >
+          </div>
+        {%- endif -%}
+
+        <div class="bs-ct__field">
+          <label for="ContactBody-{{ section.id }}">Message</label>
+          <textarea
+            class="bs-ct__textarea"
+            id="ContactBody-{{ section.id }}"
+            name="contact[body]"
+            required
+            placeholder="How can we help?"
+          >{{ form.body }}</textarea>
+        </div>
+
+        <button type="submit" class="bs-ct__button">{{ section.settings.button_text }}</button>
+      {%- endform -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "BS Contact",
+  "tag": "section",
+  "class": "bs-section-contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "WE'RE HERE TO HELP"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Cada linha do campo é uma linha no ecrã",
+      "default": "Get in Touch."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Whether it's a question about your ritual, your order or our botanical ingredients, we're here to help you get the most from your Botanical Saviour experience."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email address",
+      "default": "botanicalsaviour@gmail.com"
+    },
+    {
+      "type": "text",
+      "id": "response_time",
+      "label": "Response time note",
+      "default": "We aim to reply within 1 to 2 business days."
+    },
+    {
+      "type": "text",
+      "id": "orders_note",
+      "label": "Order enquiries note",
+      "default": "Please include your full name and order number."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_order_field",
+      "label": "Show order number field in the form",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "SEND MESSAGE"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks for reaching out. We'll get back to you as soon as possible."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Form card background",
+      "default": "#FAF6EC"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#2A2A24"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (gold)",
+      "default": "#B8892E"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#EFE9DA"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 90
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Contact"
+    }
+  ]
+}
+{% endschema %}

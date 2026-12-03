@@ -1,0 +1,558 @@
+{%- comment -%}
+  Botanical Saviour | FAQ
+  Tabs por categoria (pills com separadores dourados) + accordion nativo.
+  Blocks: "Category" abre um grupo, "Question" pertence à categoria anterior.
+  Mobile: pills centradas em wrap, cabeçalho da categoria centrado, accordion full width.
+  Botões/pills com border radius 12px.
+  Ficheiro: sections/bs-faq.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-faq-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-faq-{{ section.id }} .bs-faq__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+  }
+
+  /* ---------- PILLS ---------- */
+  .bs-faq-{{ section.id }} .bs-faq__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 0 56px;
+    padding: 0;
+    list-style: none;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__tab + .bs-faq__tab::before {
+    content: "\2726";
+    color: {{ section.settings.accent_color }};
+    font-size: 12px;
+    margin-right: 14px;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__tab {
+    display: flex;
+    align-items: center;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__pill {
+    display: inline-block;
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: {{ section.settings.pill_bg }};
+    color: {{ section.settings.pill_text }};
+    transition: background 0.2s ease, color 0.2s ease;
+    font-family: inherit;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__pill:hover {
+    background: rgba(30, 58, 47, 0.12);
+  }
+  .bs-faq-{{ section.id }} .bs-faq__pill.is-active {
+    background: {{ section.settings.pill_active_bg }};
+    color: {{ section.settings.pill_active_text }};
+  }
+
+  /* ---------- GROUPS ---------- */
+  .bs-faq-{{ section.id }} .bs-faq__group {
+    display: none;
+    grid-template-columns: 1fr 2fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__group.is-active {
+    display: grid;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__title {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__rule {
+    width: 44px;
+    height: 2px;
+    background: {{ section.settings.accent_color }};
+    border: 0;
+    margin: 0 0 18px;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__desc {
+    color: {{ section.settings.text_color }};
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 260px;
+  }
+
+  /* ---------- ACCORDION ---------- */
+  .bs-faq-{{ section.id }} .bs-faq__item {
+    border-bottom: 1px solid rgba(30, 58, 47, 0.18);
+  }
+  .bs-faq-{{ section.id }} .bs-faq__item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 4px;
+    font-family: var(--font-heading-family, serif);
+    font-size: 18px;
+    line-height: 1.4;
+    color: {{ section.settings.heading_color }};
+  }
+  .bs-faq-{{ section.id }} .bs-faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__plus {
+    position: relative;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__plus::before,
+  .bs-faq-{{ section.id }} .bs-faq__plus::after {
+    content: "";
+    position: absolute;
+    background: {{ section.settings.accent_color }};
+    transition: transform 0.25s ease;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__plus::before {
+    left: 0;
+    top: 7px;
+    width: 16px;
+    height: 2px;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__plus::after {
+    left: 7px;
+    top: 0;
+    width: 2px;
+    height: 16px;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__item[open] .bs-faq__plus::after {
+    transform: rotate(90deg);
+  }
+  .bs-faq-{{ section.id }} .bs-faq__answer {
+    padding: 0 4px 22px;
+    color: {{ section.settings.text_color }};
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 640px;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__answer p {
+    margin: 0 0 12px;
+  }
+  .bs-faq-{{ section.id }} .bs-faq__answer p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media screen and (max-width: 899px) {
+    .bs-faq-{{ section.id }} .bs-faq__inner {
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 20px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+    }
+    .bs-faq-{{ section.id }} .bs-faq__tabs {
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .bs-faq-{{ section.id }} .bs-faq__tab + .bs-faq__tab::before {
+      display: none;
+    }
+    .bs-faq-{{ section.id }} .bs-faq__pill {
+      padding: 11px 18px;
+      font-size: 11px;
+    }
+    .bs-faq-{{ section.id }} .bs-faq__group.is-active {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      text-align: center;
+    }
+    .bs-faq-{{ section.id }} .bs-faq__rule {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .bs-faq-{{ section.id }} .bs-faq__desc {
+      max-width: 100%;
+    }
+    .bs-faq-{{ section.id }} .bs-faq__item summary {
+      text-align: left;
+      font-size: 16px;
+      padding: 16px 2px;
+    }
+    .bs-faq-{{ section.id }} .bs-faq__answer {
+      text-align: left;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<div class="bs-faq-{{ section.id }}" id="bs-faq-{{ section.id }}">
+  <div class="bs-faq__inner">
+
+    {%- comment -%} PILLS {%- endcomment -%}
+    {%- assign cat_count = 0 -%}
+    <ul class="bs-faq__tabs" role="tablist">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category' -%}
+          <li class="bs-faq__tab">
+            <button
+              type="button"
+              class="bs-faq__pill{% if cat_count == 0 %} is-active{% endif %}"
+              data-faq-tab="{{ cat_count }}"
+              role="tab"
+              aria-selected="{% if cat_count == 0 %}true{% else %}false{% endif %}"
+              {{ block.shopify_attributes }}
+            >{{ block.settings.pill | default: block.settings.title }}</button>
+          </li>
+          {%- assign cat_count = cat_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+
+    {%- comment -%} GROUPS {%- endcomment -%}
+    {%- assign group_index = -1 -%}
+    {%- assign group_open = false -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'category' -%}
+        {%- if group_open -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- assign group_index = group_index | plus: 1 -%}
+        {%- assign group_open = true -%}
+        <div class="bs-faq__group{% if group_index == 0 %} is-active{% endif %}" data-faq-group="{{ group_index }}">
+          <div class="bs-faq__head">
+            {%- if block.settings.title != blank -%}
+              <h2 class="bs-faq__title">{{ block.settings.title }}</h2>
+            {%- endif -%}
+            <hr class="bs-faq__rule">
+            {%- if block.settings.description != blank -%}
+              <p class="bs-faq__desc">{{ block.settings.description }}</p>
+            {%- endif -%}
+          </div>
+          <div class="bs-faq__list">
+      {%- elsif block.type == 'question' and group_open -%}
+            <details class="bs-faq__item" {{ block.shopify_attributes }}>
+              <summary>
+                <span>{{ block.settings.question }}</span>
+                <span class="bs-faq__plus" aria-hidden="true"></span>
+              </summary>
+              <div class="bs-faq__answer">{{ block.settings.answer }}</div>
+            </details>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if group_open -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('bs-faq-{{ section.id }}');
+    if (!root) return;
+    var tabs = root.querySelectorAll('[data-faq-tab]');
+    var groups = root.querySelectorAll('[data-faq-group]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var i = tab.getAttribute('data-faq-tab');
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-faq-tab') === i;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        groups.forEach(function (g) {
+          g.classList.toggle('is-active', g.getAttribute('data-faq-group') === i);
+        });
+      });
+    });
+    {%- comment -%} No editor do tema: ao selecionar um block, mostra a categoria certa {%- endcomment -%}
+    if (window.Shopify && Shopify.designMode) {
+      document.addEventListener('shopify:block:select', function (e) {
+        if (!root.contains(e.target)) return;
+        var g = e.target.closest('[data-faq-group]');
+        var idx = g ? g.getAttribute('data-faq-group') : e.target.getAttribute('data-faq-tab');
+        if (idx === null) return;
+        var t = root.querySelector('[data-faq-tab="' + idx + '"]');
+        if (t) t.click();
+        if (e.target.tagName === 'DETAILS') e.target.open = true;
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "BS FAQ",
+  "tag": "section",
+  "class": "bs-section-faq",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Adiciona um block \"Category\" e, logo a seguir, os blocks \"Question\" dessa categoria. A ordem dos blocks define a que categoria pertence cada pergunta."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#2A2A24"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (gold)",
+      "default": "#B8892E"
+    },
+    {
+      "type": "color",
+      "id": "pill_bg",
+      "label": "Pill background",
+      "default": "#E9E0CC"
+    },
+    {
+      "type": "color",
+      "id": "pill_text",
+      "label": "Pill text",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "pill_active_bg",
+      "label": "Active pill background",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "pill_active_text",
+      "label": "Active pill text",
+      "default": "#EFE9DA"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 90
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "pill",
+          "label": "Pill label (short)",
+          "default": "PRODUCTS"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Our Products"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Everything you need to know about our scalp-care products and how they work."
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Are Botanical Saviour products suitable for all hair types?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Our scalp care ritual is designed to complement a wide variety of hair types and textures.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS FAQ",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "pill": "PRODUCTS",
+            "title": "Our Products",
+            "description": "Everything you need to know about our scalp-care products and how they work."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Are Botanical Saviour products suitable for all hair types?",
+            "answer": "<p>Our scalp care ritual is designed to complement a wide variety of hair types and textures, including straight, wavy, curly and coily hair. It can also be incorporated into routines involving braids and other protective styles. Always follow the individual product directions and adjust the amount and frequency according to your hair and scalp's needs.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What makes Botanical Saviour different from other hair-growth products?",
+            "answer": "<p>Botanical Saviour takes a scalp first approach to hair care. Rather than focusing only on the strands, our ritual combines hydration, botanical nourishment and scalp massage to care for the foundation of healthy looking hair. Our philosophy is simple: hydrate, nourish and revive consistently.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What ingredients are used in Botanical Saviour products?",
+            "answer": "<p>Our formulas feature carefully selected botanical ingredients inspired by traditional hair and scalp care rituals. Depending on the product, these include Aloe Vera, Rosemary, Amla, Bhringraj, Batana, Black Seed, Fenugreek, Brahmi, Castor, Pumpkin Seed, Argan, Peppermint, Ginger, Lavender and more. Full ingredient lists are available on each product page.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Will Botanical Saviour make my hair grow?",
+            "answer": "<p>Botanical Saviour is designed to care for the scalp and support the appearance and feel of stronger, fuller, healthier looking hair, but we don't promise a specific rate or amount of hair growth. Hair growth can be influenced by many factors, including genetics, nutrition, hormones, health and hair care practices. Our focus is on creating a consistent scalp care ritual that hydrates, nourishes and cares for your roots while helping protect and condition your hair.</p>"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "pill": "THE RITUAL",
+            "title": "The Ritual",
+            "description": "Your step-by-step guide to healthy-looking hair from the root."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How do I use the complete Botanical Saviour ritual?",
+            "answer": "<p>Start with the Scalp Hydrator Mist to replenish moisture and refresh the scalp. Follow with the Hair Growth Serum, applying it directly to the scalp in sections. Finish with The Scalp Reviver, gently massaging the scalp to help distribute the serum and create an invigorating scalp care experience. Think: Hydrate, Nourish, Revive.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How long will it take before I notice results?",
+            "answer": "<p>Hair and scalp journeys are different for everyone, so results and timeframes will vary. Some people may notice improvements in how hydrated, nourished and manageable their scalp and hair feel relatively quickly, while changes in the appearance of stronger, fuller or healthier looking hair require consistent, long term care. We believe in supporting your hair journey rather than promising overnight results.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How often should I use the products?",
+            "answer": "<p>The Scalp Hydrator Mist can be used daily or whenever your scalp needs a boost of lightweight hydration. The Hair Growth Serum is best used 2 to 3 times a week, massaged directly into the scalp. The Scalp Reviver can be used with either product or on its own for a relaxing dry scalp massage. Consistency is key.</p>"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "pill": "ORDERS & SHIPPING",
+            "title": "Orders & Shipping",
+            "description": "Processing times, delivery and tracking for your order."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship?",
+            "answer": "<p>At this time, Botanical Saviour ships within Australia only. We hope to expand internationally in the future.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Orders are generally processed within 1 to 3 business days after payment. After dispatch, Standard Shipping usually arrives within 3 to 5 business days and Express Shipping within 1 to 2 business days. Complimentary standard shipping is available on Australian orders over $100.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>Once your order has been dispatched, you will receive a shipping confirmation email with tracking information where tracking is available. Please allow some time for the tracking to become active after receiving your dispatch confirmation.</p>"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "pill": "RETURNS",
+            "title": "Returns & Refunds",
+            "description": "Our policy on change of mind returns, damaged items and refunds."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Due to the personal nature of our hair and scalp care products, we can only accept change of mind returns within 7 days of receiving your order for products that are unused, unopened, sealed and in their original packaging. Please contact us before returning any products.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged?",
+            "answer": "<p>If your product arrives damaged, faulty, leaking or incorrect, please contact us as soon as possible at botanicalsaviour@gmail.com with your order number, a description of the issue and clear photographs. We will work with you to provide an appropriate resolution, which may include a replacement or refund.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "When will I receive my refund?",
+            "answer": "<p>Once an eligible return has been received and inspected, we will notify you of the outcome. Approved refunds are issued to your original payment method. Please allow time for your bank or payment provider to process the refund after it has been issued.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

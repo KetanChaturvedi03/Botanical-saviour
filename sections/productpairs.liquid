@@ -1,0 +1,252 @@
+{%- comment -%}
+  Botanical Saviour | Product page: "Pairs Beautifully With"
+  Heading serif em caps + 2 produtos escolhidos (blocks com product picker),
+  com + entre eles. Cada um: imagem, nome caps, texto curto, preço e ADD TO CART.
+  Um block cujo produto seja o da própria página é ignorado automaticamente.
+  Mobile: empilhado centrado com o + entre os produtos.
+  Ficheiro: sections/bs-product-pairs.liquid
+{%- endcomment -%}
+
+<style>
+  .bs-pp-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+  }
+  .bs-pp-{{ section.id }} .bs-pp__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    font-size: clamp(18px, 1.8vw, 24px);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }} !important;
+    text-align: {{ section.settings.heading_align }};
+    margin: 0 0 28px;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__item {
+    flex: 1 1 0;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__media {
+    flex: 0 0 150px;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__media img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__name {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }} !important;
+    text-decoration: none;
+    margin: 0 0 8px;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: {{ section.settings.text_color }} !important;
+    margin: 0 0 8px;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__price {
+    font-size: 15px;
+    font-weight: 600;
+    color: {{ section.settings.heading_color }} !important;
+    margin: 0 0 12px;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__btn {
+    display: inline-block;
+    background: {{ section.settings.button_bg }};
+    color: {{ section.settings.button_text }};
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 22px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.2s ease;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__btn:hover {
+    opacity: 0.88;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__btn[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__item form {
+    margin: 0;
+  }
+  .bs-pp-{{ section.id }} .bs-pp__plus {
+    flex: 0 0 auto;
+    font-size: 26px;
+    line-height: 1;
+    color: {{ section.settings.heading_color }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .bs-pp-{{ section.id }} .bs-pp__inner {
+      padding: {{ section.settings.padding_top | times: 0.7 | round }}px 20px {{ section.settings.padding_bottom | times: 0.7 | round }}px;
+    }
+    .bs-pp-{{ section.id }} .bs-pp__heading {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .bs-pp-{{ section.id }} .bs-pp__row {
+      flex-direction: column;
+      gap: 16px;
+    }
+    .bs-pp-{{ section.id }} .bs-pp__item {
+      flex-direction: column;
+      text-align: center;
+      gap: 12px;
+      max-width: 300px;
+    }
+    .bs-pp-{{ section.id }} .bs-pp__media {
+      flex-basis: auto;
+      height: 150px;
+    }
+  }
+</style>
+
+{%- assign pair_count = 0 -%}
+{%- for block in section.blocks -%}
+  {%- if block.settings.product != blank and block.settings.product.id != product.id -%}
+    {%- assign pair_count = pair_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if pair_count > 0 or request.design_mode -%}
+<div class="bs-pp-{{ section.id }}">
+  <div class="bs-pp__inner">
+    {%- if pair_count == 0 and request.design_mode -%}
+      <p style="text-align:center; font-size:14px; color:{{ section.settings.text_color }}; border:1px dashed rgba(30,58,47,0.35); border-radius:12px; padding:24px;">
+        Escolhe um produto em cada block "Product" para a section aparecer. Um block com o produto desta própria página é escondido automaticamente.
+      </p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="bs-pp__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <div class="bs-pp__row">
+      {%- assign rendered = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        {%- if p == blank or p.id == product.id -%}{%- continue -%}{%- endif -%}
+        {%- if rendered > 0 -%}
+          <span class="bs-pp__plus" aria-hidden="true">+</span>
+        {%- endif -%}
+        {%- assign rendered = rendered | plus: 1 -%}
+        {%- assign v = p.selected_or_first_available_variant -%}
+        <div class="bs-pp__item" {{ block.shopify_attributes }}>
+          <a class="bs-pp__media" href="{{ p.url }}">
+            {%- if p.featured_image != blank -%}
+              {{ p.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '200, 300, 400, 500', sizes: '150px', alt: p.title | escape }}
+            {%- endif -%}
+          </a>
+          <div>
+            <a class="bs-pp__name" href="{{ p.url }}">{{ p.title }}</a>
+            {%- if block.settings.text != blank -%}
+              <p class="bs-pp__text">{{ block.settings.text | newline_to_br }}</p>
+            {%- elsif p.metafields.custom.card_text.value != blank -%}
+              <p class="bs-pp__text">{{ p.metafields.custom.card_text.value }}</p>
+            {%- endif -%}
+            <p class="bs-pp__price">
+              {%- if v.compare_at_price > v.price -%}
+                <s style="opacity:0.6;font-weight:400;margin-right:6px;">{{ v.compare_at_price | money }}</s>
+              {%- endif -%}
+              {{ v.price | money }}
+            </p>
+            {%- form 'product', p -%}
+              <input type="hidden" name="id" value="{{ v.id }}">
+              <button type="submit" class="bs-pp__btn" {% unless v.available %}disabled{% endunless %}>
+                {%- if v.available -%}{{ section.settings.button_label }}{%- else -%}Sold out{%- endif -%}
+              </button>
+            {%- endform -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BS Product Pairs",
+  "tag": "section",
+  "class": "bs-section-product-pairs",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pairs Beautifully With" },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "right", "label": "Right" },
+        { "value": "center", "label": "Center" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "right"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "ADD TO CART" },
+    { "type": "paragraph", "content": "Um block cujo produto seja o da própria página é escondido automaticamente, por isso podes adicionar os 3 produtos e cada página mostra os outros 2." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F3ECDD" },
+    { "type": "color", "id": "heading_color", "label": "Headings / prices", "default": "#1E3A2F" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#2A2A24" },
+    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#1E3A2F" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#EFE9DA" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 120, "step": 10, "unit": "px", "label": "Padding top", "default": 50 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 120, "step": 10, "unit": "px", "label": "Padding bottom", "default": 60 }
+  ],
+  "blocks": [
+    {
+      "type": "pair",
+      "name": "Product",
+      "limit": 4,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "textarea", "id": "text", "label": "Short text (optional)", "info": "Ex: Hydrate & soothe scalp dryness. Vazio usa o metafield custom.card_text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BS Product Pairs",
+      "blocks": [
+        { "type": "pair", "settings": { "text": "Hydrate & soothe\nscalp dryness." } },
+        { "type": "pair", "settings": { "text": "Stimulate & revitalise\nwith every massage." } },
+        { "type": "pair" }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  }
+}
+{% endschema %}

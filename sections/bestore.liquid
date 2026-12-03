@@ -1,0 +1,564 @@
+
+{%- assign needs_symbols = false -%}
+{%- for block in section.blocks -%}
+  {%- if block.settings.icon == blank -%}
+    {%- assign g_check = block.settings.google_icon_custom | default: block.settings.google_icon -%}
+    {%- if g_check != blank -%}
+      {%- assign needs_symbols = true -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if needs_symbols -%}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..400,0..1,0&display=swap">
+{%- endif -%}
+
+<style>
+  /* ---------- 1. STORY SPLIT ---------- */
+  .bs-story-{{ section.id }} .bs-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: {{ section.settings.split_bg }};
+  }
+  .bs-story-{{ section.id }} .bs-split__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bs-story-{{ section.id }} .bs-split__media--placeholder {
+    min-height: 380px;
+    background: linear-gradient(135deg, #d9c9a8, #efe5cf);
+  }
+  .bs-story-{{ section.id }} .bs-split__content {
+    padding: 64px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .bs-story-{{ section.id }} .bs-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 14px;
+  }
+  .bs-story-{{ section.id }} .bs-split__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.split_heading_color }};
+    font-size: clamp(26px, 2.6vw, 38px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+  }
+  .bs-story-{{ section.id }} .bs-rule {
+    width: 44px;
+    height: 2px;
+    background: {{ section.settings.accent_color }};
+    border: 0;
+    margin: 0 0 22px;
+  }
+  .bs-story-{{ section.id }} .bs-split__text p {
+    color: {{ section.settings.split_text_color }};
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 18px;
+    max-width: 440px;
+  }
+  .bs-story-{{ section.id }} .bs-split__text p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---------- 2. MISSION ---------- */
+  .bs-story-{{ section.id }} .bs-mission {
+    background-color: {{ section.settings.mission_bg }};
+  }
+  .bs-story-{{ section.id }} .bs-mission__inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 72px 24px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .bs-story-{{ section.id }} .bs-mission__icon {
+    width: 110px;
+    height: 110px;
+    border: 1px solid {{ section.settings.accent_color }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bs-story-{{ section.id }} .bs-mission__icon img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+  }
+  .bs-story-{{ section.id }} .bs-mission__icon svg {
+    width: 54px;
+    height: 54px;
+    stroke: {{ section.settings.accent_color }};
+  }
+  .bs-story-{{ section.id }} .bs-mission__heading {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.accent_color }};
+    font-size: clamp(24px, 2.4vw, 34px);
+    line-height: 1.25;
+    margin: 0 0 16px;
+  }
+  .bs-story-{{ section.id }} .bs-mission__text {
+    color: {{ section.settings.mission_text_color }};
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 560px;
+  }
+
+  /* ---------- 3. PHILOSOPHY ---------- */
+  .bs-story-{{ section.id }} .bs-philo {
+    background-color: {{ section.settings.philo_bg }};
+    padding: 64px 24px 72px;
+  }
+  .bs-story-{{ section.id }} .bs-philo__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .bs-story-{{ section.id }} .bs-philo__grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, 1fr);
+    margin-top: 40px;
+  }
+  .bs-story-{{ section.id }} .bs-philo__item {
+    text-align: center;
+    padding: 0 32px;
+  }
+  .bs-story-{{ section.id }} .bs-philo__item + .bs-philo__item {
+    border-left: 1px solid rgba(30, 58, 47, 0.18);
+  }
+  .bs-story-{{ section.id }} .bs-philo__icon {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .bs-story-{{ section.id }} .bs-philo__icon img {
+    max-height: 44px;
+    width: auto;
+    object-fit: contain;
+  }
+  .bs-story-{{ section.id }} .bs-philo__icon .material-symbols-outlined {
+    font-size: 40px;
+    color: {{ section.settings.accent_color }};
+    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 40;
+  }
+  .bs-story-{{ section.id }} .bs-philo__number {
+    font-family: var(--font-heading-family, serif);
+    color: {{ section.settings.philo_heading_color }};
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .bs-story-{{ section.id }} .bs-philo__title {
+    font-family: var(--font-heading-family, serif);
+    font-weight: 400;
+    color: {{ section.settings.philo_heading_color }};
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .bs-story-{{ section.id }} .bs-philo__divider {
+    width: 34px;
+    height: 2px;
+    background: {{ section.settings.accent_color }};
+    border: 0;
+    margin: 0 auto 16px;
+  }
+  .bs-story-{{ section.id }} .bs-philo__text {
+    color: {{ section.settings.philo_text_color }};
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 auto;
+    max-width: 240px;
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media screen and (max-width: 749px) {
+    .bs-story-{{ section.id }} .bs-split {
+      grid-template-columns: 1fr;
+    }
+    .bs-story-{{ section.id }} .bs-split__media--placeholder {
+      min-height: 240px;
+    }
+    .bs-story-{{ section.id }} .bs-split__content {
+      padding: 44px 24px;
+      text-align: center;
+      align-items: center;
+    }
+    .bs-story-{{ section.id }} .bs-rule {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .bs-story-{{ section.id }} .bs-split__text p {
+      max-width: 100%;
+    }
+    .bs-story-{{ section.id }} .bs-mission__inner {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 52px 24px;
+      text-align: center;
+      justify-items: center;
+    }
+    .bs-story-{{ section.id }} .bs-mission__icon {
+      width: 88px;
+      height: 88px;
+    }
+    .bs-story-{{ section.id }} .bs-philo {
+      padding: 48px 20px 56px;
+      text-align: center;
+    }
+    .bs-story-{{ section.id }} .bs-philo__grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      margin-top: 32px;
+    }
+    .bs-story-{{ section.id }} .bs-philo__item + .bs-philo__item {
+      border-left: 0;
+      border-top: 1px solid rgba(30, 58, 47, 0.18);
+      padding-top: 36px;
+    }
+  }
+</style>
+
+<div class="bs-story-{{ section.id }}">
+
+  {%- comment -%} 1. STORY SPLIT {%- endcomment -%}
+  <div class="bs-split">
+    <div class="bs-split__media{% if section.settings.split_image == blank %} bs-split__media--placeholder{% endif %}">
+      {%- if section.settings.split_image != blank -%}
+        {{ section.settings.split_image | image_url: width: 1400 | image_tag:
+          loading: 'lazy',
+          widths: '400, 600, 800, 1000, 1400',
+          sizes: '(max-width: 749px) 100vw, 50vw',
+          alt: section.settings.split_image.alt | default: section.settings.split_heading | escape
+        }}
+      {%- endif -%}
+    </div>
+    <div class="bs-split__content">
+      {%- if section.settings.split_label != blank -%}
+        <span class="bs-label">{{ section.settings.split_label }}</span>
+      {%- endif -%}
+      {%- if section.settings.split_heading != blank -%}
+        <h2 class="bs-split__heading">{{ section.settings.split_heading }}</h2>
+      {%- endif -%}
+      <hr class="bs-rule">
+      <div class="bs-split__text">
+        {%- if section.settings.split_p1 != blank -%}<p>{{ section.settings.split_p1 }}</p>{%- endif -%}
+        {%- if section.settings.split_p2 != blank -%}<p>{{ section.settings.split_p2 }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} 2. MISSION {%- endcomment -%}
+  <div class="bs-mission">
+    <div class="bs-mission__inner">
+      <div class="bs-mission__icon">
+        {%- if section.settings.mission_icon != blank -%}
+          {{ section.settings.mission_icon | image_url: width: 108 | image_tag: loading: 'lazy', alt: 'Botanical Saviour' }}
+        {%- else -%}
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 21V8M12 8c0-3 2-5 5-5 0 3-2 5-5 5Zm0 0C12 5 10 3 7 3c0 3 2 5 5 5Zm0 5c0-2.5 1.7-4 4.2-4 0 2.5-1.7 4-4.2 4Zm0 0c0-2.5-1.7-4-4.2-4 0 2.5 1.7 4 4.2 4Z"/>
+          </svg>
+        {%- endif -%}
+      </div>
+      <div>
+        {%- if section.settings.mission_label != blank -%}
+          <span class="bs-label">{{ section.settings.mission_label }}</span>
+        {%- endif -%}
+        {%- if section.settings.mission_heading != blank -%}
+          <h2 class="bs-mission__heading">{{ section.settings.mission_heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.mission_text != blank -%}
+          <p class="bs-mission__text">{{ section.settings.mission_text }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} 3. PHILOSOPHY {%- endcomment -%}
+  <div class="bs-philo">
+    <div class="bs-philo__inner">
+      {%- if section.settings.philo_label != blank -%}
+        <span class="bs-label">{{ section.settings.philo_label }}</span>
+      {%- endif -%}
+      <div class="bs-philo__grid">
+        {%- for block in section.blocks -%}
+          <div class="bs-philo__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != blank -%}
+              <div class="bs-philo__icon">
+                {{ block.settings.icon | image_url: width: 88 | image_tag: loading: 'lazy', alt: block.settings.title | escape }}
+              </div>
+            {%- else -%}
+              {%- assign g_icon = block.settings.google_icon_custom | default: block.settings.google_icon -%}
+              {%- if g_icon != blank -%}
+                <div class="bs-philo__icon">
+                  <span class="material-symbols-outlined" aria-hidden="true">{{ g_icon | strip }}</span>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+            {%- if block.settings.number != blank -%}
+              <div class="bs-philo__number">{{ block.settings.number }}</div>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="bs-philo__title">{{ block.settings.title }}</h3>
+            {%- endif -%}
+            <hr class="bs-philo__divider">
+            {%- if block.settings.text != blank -%}
+              <p class="bs-philo__text">{{ block.settings.text }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "BS Story Content",
+  "tag": "section",
+  "class": "bs-section-story-content",
+  "settings": [
+    {
+      "type": "header",
+      "content": "1. Story split"
+    },
+    {
+      "type": "image_picker",
+      "id": "split_image",
+      "label": "Image (left)"
+    },
+    {
+      "type": "text",
+      "id": "split_label",
+      "label": "Label",
+      "default": "THE BOTANICAL SAVIOUR STORY"
+    },
+    {
+      "type": "text",
+      "id": "split_heading",
+      "label": "Heading",
+      "default": "More Than Hair Care."
+    },
+    {
+      "type": "textarea",
+      "id": "split_p1",
+      "label": "Paragraph 1",
+      "default": "Botanical Saviour was created from a simple belief: healthy-looking hair begins with how we care for the scalp. We wanted to move beyond quick fixes and create a ritual centred around nourishment, consistency and intentional care."
+    },
+    {
+      "type": "textarea",
+      "id": "split_p2",
+      "label": "Paragraph 2",
+      "default": "Every product has been thoughtfully created to become part of a routine that encourages you to slow down, care for your crown and give your scalp the attention it deserves."
+    },
+    {
+      "type": "header",
+      "content": "2. Mission"
+    },
+    {
+      "type": "image_picker",
+      "id": "mission_icon",
+      "label": "Icon (optional)",
+      "info": "PNG/SVG do logo em dourado. Sem imagem, usa um ícone de folha por defeito."
+    },
+    {
+      "type": "text",
+      "id": "mission_label",
+      "label": "Label",
+      "default": "OUR MISSION"
+    },
+    {
+      "type": "textarea",
+      "id": "mission_heading",
+      "label": "Heading",
+      "default": "To change the way we think about hair care - starting at the root."
+    },
+    {
+      "type": "textarea",
+      "id": "mission_text",
+      "label": "Text",
+      "default": "Our mission is to make scalp care an essential part of every hair ritual. Through botanical-inspired formulas, intentional tools and consistent care, Botanical Saviour exists to help create the foundation for healthier-looking, stronger and more nourished hair."
+    },
+    {
+      "type": "header",
+      "content": "3. Philosophy"
+    },
+    {
+      "type": "text",
+      "id": "philo_label",
+      "label": "Label",
+      "default": "OUR PHILOSOPHY"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (gold)",
+      "default": "#B8892E"
+    },
+    {
+      "type": "color",
+      "id": "split_bg",
+      "label": "Split background",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "split_heading_color",
+      "label": "Split heading",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "split_text_color",
+      "label": "Split text",
+      "default": "#2A2A24"
+    },
+    {
+      "type": "color",
+      "id": "mission_bg",
+      "label": "Mission background",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "mission_text_color",
+      "label": "Mission text",
+      "default": "#EFE9DA"
+    },
+    {
+      "type": "color",
+      "id": "philo_bg",
+      "label": "Philosophy background",
+      "default": "#F3ECDD"
+    },
+    {
+      "type": "color",
+      "id": "philo_heading_color",
+      "label": "Philosophy headings",
+      "default": "#1E3A2F"
+    },
+    {
+      "type": "color",
+      "id": "philo_text_color",
+      "label": "Philosophy text",
+      "default": "#2A2A24"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Philosophy step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon image (optional)",
+          "info": "Se escolheres uma imagem, ela ganha prioridade sobre o Google icon"
+        },
+        {
+          "type": "select",
+          "id": "google_icon",
+          "label": "Icon",
+          "options": [
+            { "value": "water_drop", "label": "Gota (water_drop)" },
+            { "value": "humidity_mid", "label": "Gota com ondas (humidity_mid)" },
+            { "value": "eco", "label": "Folha (eco)" },
+            { "value": "spa", "label": "Flor spa (spa)" },
+            { "value": "potted_plant", "label": "Planta em vaso (potted_plant)" },
+            { "value": "psychology_alt", "label": "Cabeça (psychology_alt)" },
+            { "value": "waves", "label": "Ondas (waves)" },
+            { "value": "air", "label": "Brisa (air)" },
+            { "value": "self_improvement", "label": "Meditação (self_improvement)" },
+            { "value": "all_inclusive", "label": "Infinito (all_inclusive)" },
+            { "value": "favorite", "label": "Coração (favorite)" },
+            { "value": "sunny", "label": "Sol (sunny)" },
+            { "value": "star", "label": "Estrela (star)" },
+            { "value": "science", "label": "Frasco (science)" }
+          ],
+          "default": "water_drop"
+        },
+        {
+          "type": "text",
+          "id": "google_icon_custom",
+          "label": "Custom Google icon name (optional)",
+          "info": "Ganha prioridade sobre o dropdown. Qualquer nome de fonts.google.com/icons"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "HYDRATE"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Restore moisture and help maintain a balanced, cared-for scalp."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "BS Story Content",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "number": "01",
+            "title": "HYDRATE",
+            "google_icon": "water_drop",
+            "text": "Restore moisture and help maintain a balanced, cared-for scalp."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "number": "02",
+            "title": "NOURISH",
+            "google_icon": "eco",
+            "text": "Give the scalp and hair the botanical care they need to feel their best."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "number": "03",
+            "title": "REVIVE",
+            "google_icon": "waves",
+            "text": "Turn scalp massage and consistent care into an intentional ritual."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
